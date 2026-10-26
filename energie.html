@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Énergie - Mes Compétences</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* --- ANIMATIONS --- */
         @keyframes fadeInUp {
@@ -52,7 +53,7 @@
             text-align: center;
             margin-top: 30px;
             padding-bottom: 10px;
-            border-bottom: 2px solid #eee;
+            border-bottom: 2px solid #e3e9f2;
         }
 
         /* --- BLOC INTRO (Image à gauche, Infos à droite) --- */
@@ -73,11 +74,11 @@
 
         .projet-info-cles {
             flex: 1;
-            background-color: #f8f9fa;
+            background-color: #f5f8fc;
             padding: 25px;
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-            border-left: 5px solid #30b57e;
+            border-left: 5px solid #1d4ed8;
         }
 
         .projet-info-cles ul {
@@ -98,11 +99,11 @@
 
         /* --- DESIGN DES BLOCS DE TEXTE --- */
         .bloc-texte {
-            background-color: #f8f9fa;
+            background-color: #f5f8fc;
             padding: 20px 25px;
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-            border-left: 5px solid #30b57e;
+            border-left: 5px solid #1d4ed8;
             margin-bottom: 20px;
             line-height: 1.6;
             text-align: left;
@@ -127,7 +128,7 @@
         }
         
         .tag {
-            background-color: #007BFF;
+            background-color: #1d4ed8;
             color: white;
             padding: 8px 15px;
             border-radius: 20px;
@@ -139,7 +140,7 @@
         
         .tag:hover {
             transform: scale(1.1);
-            background-color: #0056b3;
+            background-color: #1e3a8a;
         }
 
         /* --- DOCUMENTS (BOUTONS) --- */
@@ -155,7 +156,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #28a745;
+            background-color: #0b1a33;
             color: white;
             text-decoration: none;
             padding: 10px 20px;
@@ -166,7 +167,7 @@
         }
         
         .doc-btn:hover {
-            background-color: #1e7e34;
+            background-color: #1d4ed8;
             transform: translateY(-3px);
             box-shadow: 0 6px 12px rgba(0,0,0,0.15);
         }
@@ -211,12 +212,13 @@
 <body>
 
     <nav class="navbar">
+        <a href="index.html" class="logo"><span class="logo-initiales">PB</span>Paul Bernat<span class="logo-sous-titre">BUT GEII · ESE</span></a>
         <ul>
             <li><a href="index.html">Accueil</a></li>
             <li><a href="profil.html">Profil</a></li>
-            <li><a href="competences.html"class="actif">Compétences</a></li>
+            <li><a href="competences.html" class="actif">Compétences</a></li>
             <li><a href="sae.html">Projets formation</a></li>
-            <li><a href="projets-perso.html">Projets personnel</a></li>
+            <li><a href="projets-perso.html">Projets personnels</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
@@ -288,5 +290,15 @@
         </section>
     </main>
 
+    <footer class="pied-de-page">
+        <div><strong>Paul Bernat</strong> · BUT GEII parcours ESE — IUT de Bordeaux · © 2026</div>
+        <nav aria-label="Liens">
+            <a href="https://www.linkedin.com/in/paulbernat" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="cv.pdf" target="_blank" title="CV (PDF)"><i class="fa-solid fa-file-pdf"></i></a>
+            <a href="contact.html" title="Contact"><i class="fa-solid fa-envelope"></i></a>
+        </nav>
+    </footer>
+
+    <script src="lightbox.js" defer></script>
 </body>
 </html>

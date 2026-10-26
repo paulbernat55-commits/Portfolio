@@ -11,12 +11,12 @@
     <style>
         /* --- STYLES GENERAUX DE LA PAGE (THEME CLAIR) --- */
         body {
-            background-color: #f8f9fa; 
+            background-color: #f5f8fc; 
             color: #333333;            
         }
 
         .conteneur h1 {
-            color: #30b57e; 
+            color: #1d4ed8; 
             text-align: center;
             margin-top: 30px;
         }
@@ -25,7 +25,7 @@
             text-align: center;
             margin-top: 40px;
             padding-bottom: 10px; 
-            color: #30b57e; 
+            color: #1d4ed8; 
         }
 
 
@@ -37,7 +37,7 @@
             padding: 30px;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
-            border-left: 5px solid #30b57e; 
+            border-left: 5px solid #1d4ed8; 
             margin-bottom: 30px;
             line-height: 1.6;
         }
@@ -50,7 +50,7 @@
 
         .badge-technique {
             display: inline-block;
-            background-color: rgba(48, 181, 126, 0.1);
+            background-color: rgba(37, 99, 235, 0.1);
             color: #176bcc;
             padding: 4px 10px;
             border-radius: 20px;
@@ -80,7 +80,7 @@
 
         .carte-sport {
             background-color: #ffffff;
-            border: 1px solid #e0e0e0;
+            border: 1px solid #e3e9f2;
             border-radius: 12px;
             padding: 20px;
             text-align: center;
@@ -90,12 +90,12 @@
 
         .carte-sport:hover {
             transform: translateY(-5px);
-            border-color: #30b57e;
+            border-color: #1d4ed8;
         }
 
         .carte-sport h3 {
             margin: 0 0 10px 0;
-            color: #30b57e;
+            color: #1d4ed8;
         }
 
         .duree-sport {
@@ -112,8 +112,8 @@
 
         /* --- CARTE COMMENCEMENT ORANGE (COMPÉTENCE DÉLIVRÉE) --- */
         .carte-sport.orange-delivre {
-            border: 2px solid #df6c0e;
-            background-color: #fffbf7;
+            border: 2px solid #1e3a8a;
+            background-color: #eff6ff;
         }
         
         .carte-sport.orange-delivre:hover {
@@ -123,7 +123,7 @@
 
         .badge-delivre {
             display: inline-block;
-            background-color: #df6c0e;
+            background-color: #1e3a8a;
             color: #ffffff;
             font-size: 0.75em;
             font-weight: bold;
@@ -158,12 +158,13 @@
 <body>
 
     <nav class="navbar">
+        <a href="index.html" class="logo"><span class="logo-initiales">PB</span>Paul Bernat<span class="logo-sous-titre">BUT GEII · ESE</span></a>
         <ul>
             <li><a href="index.html">Accueil</a></li>
             <li><a href="profil.html">Profil</a></li>
             <li><a href="competences.html">Compétences</a></li>
             <li><a href="sae.html">Projets formation</a></li>
-            <li><a href="projets-perso.html" class="actif">Projets personnel</a></li>
+            <li><a href="projets-perso.html" class="actif">Projets personnels</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
@@ -182,12 +183,15 @@
             
             <div class="bloc-projet">
                 <h3>Réparation d'un contrôleur de scooter électrique</h3>
-                <span class="badge-technique">Électronique de puissance & Diagnostic</span>
+                <span class="badge-technique">Électronique de puissance & Diagnostic</span> <span class="badge-technique">✔ Réparé</span>
                 <p>
                     Suite à une panne matérielle, le contrôleur de mon scooter électrique a cessé de fonctionner. Plutôt que de le remplacer directement, j'ai choisi de mettre à profit mes compétences en électronique pour diagnostiquer la panne pendant mon temps libre.
                 </p>
                 <p>
-                    <strong>Démarche actuelle :</strong> Analyse du circuit de puissance, tests des composants (MOSFETs, condensateurs) à l'aide d'un multimètre et d'un oscilloscope pour identifier l'origine du dysfonctionnement (surtension ou composant défectueux) et procéder à sa soudure et réparation.
+                    <strong>Démarche :</strong> Analyse du circuit de puissance et tests des composants (MOSFETs, condensateurs) à l'aide d'un multimètre et d'un oscilloscope afin d'identifier l'origine du dysfonctionnement.
+                </p>
+                <p>
+                    <strong>Résultat :</strong> Le diagnostic a mis en cause le convertisseur 48V - 12V. Après son remplacement, le scooter fonctionne de nouveau : réparation réussie !
                 </p>
                 <div class="galerie-media">
                      <div class="conteneur-image">
@@ -196,11 +200,125 @@
                     </div>
 
                     <div class="conteneur-image">
+                        <img src="scooter-controleur.jpeg" alt="Contrôleur du scooter ouvert">
+                        <div class="description-image">Contrôleur ouvert : étage de puissance (MOSFETs)</div>
+                    </div>
+
+                    <div class="conteneur-image">
                         <img src="2.jpeg" alt="Carte terminée">
                         <div class="description-image">Convertisseur 48V - 12V</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <img src="scooter-repare.jpeg" alt="Scooter électrique réparé">
+                        <div class="description-image">Scooter réparé et fonctionnel</div>
                     </div>                    
                 </div>
 
+            </div>
+
+            <div class="bloc-projet">
+                <h3>Montage de mon PC fixe</h3>
+                <span class="badge-technique">Montage & Configuration matérielle</span> <span class="badge-technique">✔ Terminé</span>
+                <p>
+                    J'ai sélectionné les composants et assemblé moi-même mon ordinateur fixe : choix de pièces compatibles entre elles, montage, gestion des câbles, installation du watercooling puis mise en service du système.
+                </p>
+                <p><strong>Configuration :</strong></p>
+                <ul class="liste-config">
+                    <li><span>Processeur</span>Intel Core i5-11400F</li>
+                    <li><span>Carte graphique</span>MSI GeForce RTX 4060 Ti</li>
+                    <li><span>Carte mère</span>Gigabyte H510M K V2</li>
+                    <li><span>Mémoire vive</span>G.Skill Aegis DDR4</li>
+                    <li><span>Refroidissement</span>Watercooling Cooler Master 240 mm</li>
+                    <li><span>Stockage</span>SSD SATA Silicon Power A55 512 Go</li>
+                    <li><span>Alimentation</span>Corsair TX750M 80 Plus Gold</li>
+                    <li><span>Boîtier</span>NZXT</li>
+                </ul>
+                <div class="galerie-media">
+                    <div class="conteneur-image">
+                        <img src="pc-carte-mere.jpeg" alt="Carte mère Gigabyte H510M K V2 avec watercooling">
+                        <div class="description-image">Carte mère + watercooling Cooler Master</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <img src="pc-carte-graphique.jpeg" alt="Carte graphique MSI GeForce RTX 4060 Ti">
+                        <div class="description-image">Carte graphique MSI RTX 4060 Ti</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <img src="pc-ram.jpeg" alt="Barrette de RAM G.Skill Aegis DDR4">
+                        <div class="description-image">Mémoire G.Skill Aegis DDR4</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <img src="pc-ssd.jpeg" alt="SSD Silicon Power A55 512 Go">
+                        <div class="description-image">SSD Silicon Power A55 512 Go</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <img src="pc-alimentation.jpeg" alt="Alimentation Corsair TX750M">
+                        <div class="description-image">Alimentation modulaire Corsair TX750M</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <img src="pc-montage.jpeg" alt="Composants installés dans le boîtier">
+                        <div class="description-image">Montage dans le boîtier et câblage</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <img src="pc-termine.jpeg" alt="PC terminé">
+                        <div class="description-image">PC terminé</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <video controls muted playsinline preload="metadata" poster="pc-demarrage-apercu.jpeg">
+                            <source src="pc-demarrage.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture de vidéos.
+                        </video>
+                        <div class="description-image">Premier démarrage du PC</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bloc-projet">
+                <h3>Réparation d'un ordinateur portable</h3>
+                <span class="badge-technique">Diagnostic & Micro-soudure</span> <span class="badge-technique badge-en-cours-projet">⏳ En cours</span>
+                <p>
+                    J'ai acheté cet ordinateur portable à petit prix car il était en panne. Il s'agit d'un très bon PC : si je parviens à le réparer, ce sera une très bonne affaire et il deviendra mon outil de travail.
+                </p>
+                <p><strong>Configuration :</strong></p>
+                <ul class="liste-config">
+                    <li><span>Modèle</span>ASUS ROG</li>
+                    <li><span>Processeur</span>AMD Ryzen 7 6800H</li>
+                    <li><span>Carte graphique</span>NVIDIA GeForce RTX 3060</li>
+                    <li><span>Mémoire vive</span>16 Go DDR5 4800 MHz</li>
+                    <li><span>Écran</span>360 Hz</li>
+                </ul>
+                <p>
+                    <strong>Symptôme :</strong> L'écran intégré ne fonctionne plus, l'image s'affiche uniquement sur un écran externe branché en HDMI.
+                </p>
+                <p>
+                    <strong>Diagnostic :</strong> Après ouverture, des traces sont visibles sur le connecteur eDP de la carte mère (liaison vers l'écran). De l'érosion sur ce port a provoqué un court-circuit, et un composant situé à proximité semble avoir grillé.
+                </p>
+                <p>
+                    <strong>Prochaine étape :</strong> Commande d'un nouveau connecteur eDP et du composant Q3350, puis remplacement par soudure.
+                </p>
+                <div class="galerie-media">
+                    <div class="conteneur-image">
+                        <img src="laptop-ouvert.jpeg" alt="Ordinateur portable ASUS ROG ouvert">
+                        <div class="description-image">PC portable ouvert</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <img src="laptop-carte-mere.jpeg" alt="Carte mère : connecteur eDP CN3000 et zone Q3350">
+                        <div class="description-image">Carte mère : connecteur eDP et Q3350</div>
+                    </div>
+
+                    <div class="conteneur-image">
+                        <img src="laptop-port-edp.jpeg" alt="Gros plan sur le connecteur eDP endommagé">
+                        <div class="description-image">Gros plan : traces sur le port eDP</div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -212,44 +330,49 @@
 
             <div class="grille-sports">
                 
-                <div class="carte-sport" style="border: 2px solid #f59e0b; background-color: #fffbeb;">
-                    <h3 style="color: #f59e0b;">Rugby</h3>
+                <div class="carte-sport" style="border: 2px solid #1d4ed8; background-color: #f5f8fc;">
+                    <h3 style="color: #1d4ed8;">Rugby</h3>
                     <div class="duree-sport">2 ans</div>
                     <div class="description-sport">Développement de l'esprit d'équipe, de la cohésion et du dépassement de soi.</div>
                 </div>
 
-                <div class="carte-sport" style="border: 2px solid #f59e0b; background-color: #fffbeb;">
-                    <h3 style="color: #f59e0b;">Tennis</h3>
+                <div class="carte-sport" style="border: 2px solid #1d4ed8; background-color: #f5f8fc;">
+                    <h3 style="color: #1d4ed8;">Tennis</h3>
                     <div class="duree-sport">2 ans</div>
                     <div class="description-sport">Travail de la concentration, de la gestion du stress et de la réactivité individuelle.</div>
                 </div>
 
-                <div class="carte-sport" style="border: 2px solid #f59e0b; background-color: #fffbeb;">
-                    <h3 style="color: #f59e0b;">Basket</h3>
+                <div class="carte-sport" style="border: 2px solid #1d4ed8; background-color: #f5f8fc;">
+                    <h3 style="color: #1d4ed8;">Basket</h3>
                     <div class="duree-sport">1 an</div>
                     <div class="description-sport">Amélioration de l'agilité, de la vision du jeu et de la communication sur le terrain.</div>
                 </div>
 
-                <div class="carte-sport" style="border: 2px solid #f59e0b; background-color: #fffbeb;">
-                    <h3 style="color: #f59e0b;">Football</h3>
+                <div class="carte-sport" style="border: 2px solid #1d4ed8; background-color: #f5f8fc;">
+                    <h3 style="color: #1d4ed8;">Football</h3>
                     <div class="duree-sport">1 an</div>
                     <div class="description-sport">Sens de la stratégie collective et maintien d'une bonne condition physique.</div>
                 </div>
 
-                <div class="carte-sport orange-delivre">
-                    <span class="badge-delivre"><i class="fa-solid fa-award"></i> Compétence validée</span>
-                    <h3 style="color: #df6c0e;">Course à pied</h3>
-                    <div class="duree-sport" style="color: #df6c0e;">Débutant (Objectif Semi-marathon)</div>
-                    <div class="description-sport">Nouvel objectif personnel axé sur l'endurance, la discipline et la gestion de l'effort. Premier palier des 10km franchi.</div>
-                    
-                    <a href="https://strava.app.link/XL45QTFg13b" target="_blank" class="btn-strava">
-                        <i class="fa-brands fa-strava"></i> Voir mon profil Strava
-                    </a>
+                <div class="carte-sport" style="border: 2px solid #1d4ed8; background-color: #f5f8fc;">
+                    <h3 style="color: #1d4ed8;">Course à pied</h3>
+                    <div class="duree-sport">Occasionnel</div>
+                    <div class="description-sport">Je cours de temps en temps, pour garder la forme et me vider la tête.</div>
                 </div>
 
             </div>
         </section>
     </main>
 
+    <footer class="pied-de-page">
+        <div><strong>Paul Bernat</strong> · BUT GEII parcours ESE — IUT de Bordeaux · © 2026</div>
+        <nav aria-label="Liens">
+            <a href="https://www.linkedin.com/in/paulbernat" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="cv.pdf" target="_blank" title="CV (PDF)"><i class="fa-solid fa-file-pdf"></i></a>
+            <a href="contact.html" title="Contact"><i class="fa-solid fa-envelope"></i></a>
+        </nav>
+    </footer>
+
+    <script src="lightbox.js" defer></script>
 </body>
 </html>

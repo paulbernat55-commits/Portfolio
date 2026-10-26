@@ -3,98 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil - Portfolio</title>
+    <title>Paul Bernat — Portfolio BUT GEII</title>
+    <meta name="description" content="Portfolio de Paul Bernat, étudiant en 2ème année de BUT GEII parcours ESE (Électronique et Systèmes Embarqués) à l'IUT de Bordeaux.">
     <link rel="stylesheet" href="style.css">
-    <!-- Importation des icônes FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
     <nav class="navbar">
+        <a href="index.html" class="logo"><span class="logo-initiales">PB</span>Paul Bernat<span class="logo-sous-titre">BUT GEII · ESE</span></a>
         <ul>
             <li><a href="index.html" class="actif">Accueil</a></li>
             <li><a href="profil.html">Profil</a></li>
             <li><a href="competences.html">Compétences</a></li>
             <li><a href="sae.html">Projets formation</a></li>
-            <li><a href="projets-perso.html">Projets personnel</a></li>
+            <li><a href="projets-perso.html">Projets personnels</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
 
-    <main class="conteneur text-center">
-        <h1>Bienvenue sur mon Portfolio</h1>
-        <p class="introduction" style="border:none; text-align:center; max-width: 800px; margin-left: auto; margin-right: auto;">Étudiant en BUT GEII, passionné par l'électronique, l'automatisme et la conception de systèmes.</p>
-        
-        <img src="iut.png" alt="Illustration de mes projets" style="width: 100%; max-width: 700px; height: 300px; object-fit: cover; border-radius: 12px; margin: 20px 0; box-shadow: var(--ombre-legere);">
-        
-        <p style="margin-bottom: 30px;">Découvrez à travers ce site mes compétences techniques, mes projets de formation ainsi que mes réalisations personnelles.</p>
-        
-        <div>
-            <a href="profil.html" style="background-color: var(--couleur-primaire); color: white; padding: 12px 25px; text-decoration: none; border-radius: 30px; margin: 10px; font-weight: 600; display: inline-block; transition: all 0.3s;">En savoir plus sur moi</a>
-            <a href="competences.html" style="background-color: var(--couleur-secondaire); color: white; padding: 12px 25px; text-decoration: none; border-radius: 30px; margin: 10px; font-weight: 600; display: inline-block; transition: all 0.3s;">Voir mes compétences</a>
+    <main class="conteneur">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div>
+                <span class="hero-surtitre"><span class="point"></span> 2ème année · Parcours ESE</span>
+                <h1>Paul Bernat<br><span>Électronique &amp; systèmes embarqués</span></h1>
+                <p class="hero-texte">Étudiant en BUT GEII à l'IUT de Bordeaux, passionné par l'électronique, l'automatisme et la conception de systèmes. Découvrez mes compétences techniques, mes projets de formation et mes réalisations personnelles.</p>
+                <div class="hero-actions">
+                    <a href="profil.html" class="bouton bouton-primaire"><i class="fa-solid fa-user"></i> En savoir plus sur moi</a>
+                    <a href="competences.html" class="bouton bouton-contour"><i class="fa-solid fa-microchip"></i> Voir mes compétences</a>
+                </div>
+            </div>
+            <img src="iut.png" alt="IUT de Bordeaux" class="hero-image">
+        </section>
+
+        <!-- CHIFFRES CLÉS -->
+        <div class="chiffres-cles">
+            <div class="chiffre"><i class="fa-solid fa-graduation-cap"></i><strong>BUT GEII</strong><span>2ème année, IUT de Bordeaux</span></div>
+            <div class="chiffre"><i class="fa-solid fa-microchip"></i><strong>Parcours ESE</strong><span>Électronique &amp; Systèmes Embarqués</span></div>
+            <div class="chiffre"><i class="fa-solid fa-diagram-project"></i><strong>3 SAÉ</strong><span>Rafale, thermomètre, kart à hélice</span></div>
+            <div class="chiffre"><i class="fa-solid fa-code"></i><strong>Projets perso</strong><span>Électronique, réparation, dev</span></div>
         </div>
 
         <!-- SECTION : ACTUALITÉS -->
         <section class="section-actualites">
-            <h2 class="titre-actu">
-                <i class="fa-solid fa-satellite-dish icone-pulse"></i> En direct de mes projets
-            </h2>
-            
+            <h2 class="titre-actu"><span class="icone-pulse"></span> Actualités</h2>
+            <p class="sous-titre-actu">Les dernières nouvelles de mon parcours et de mes projets.</p>
+
             <div class="liste-notifications">
 
-                <!-- Actu 1 : Choix de parcours (Renvoie vers electronique.html) -->
-                <a class="notification" style="border-left-color: #8b5cf6;">
-                    <div class="notif-icone" style="background-color: #ede9fe; color: #8b5cf6;"><i class="fa-solid fa-microchip"></i></div>
+                <!-- NOUVEAU : Recherche de stage -->
+                <a href="contact.html" class="notification a-la-une">
+                    <div class="notif-icone"><i class="fa-solid fa-briefcase"></i></div>
                     <div class="notif-contenu">
-                        <span class="notif-date">Orientation 2ème année</span>
-                        <h3 class="notif-titre">Choix de parcours : ESE (Électronique)</h3>
-                        <p class="notif-desc">Ayant particulièrement apprécié la conception et les manipulations en électronique cette année, j'ai décidé de m'orienter vers le parcours ESE pour la suite de mon BUT.</p>
+                        <span class="notif-date"><span class="badge-nouveau">Nouveau</span> Recherche de stage</span>
+                        <h3 class="notif-titre">Je recherche un stage en électronique</h3>
+                        <p class="notif-desc">Dans le cadre de mon semestre 4, en fin de 2ème année de BUT GEII parcours ESE, je recherche un stage en électronique de 8 à 10 semaines à partir d'avril 2027. N'hésitez pas à me contacter !</p>
                     </div>
                     <i class="fa-solid fa-chevron-right notif-fleche"></i>
                 </a>
-                
-                <!-- Actu 2 : Kart à hélice (Renvoie vers sae.html) -->
+
+                <!-- Passage en 2ème année ESE -->
+                <a href="profil.html" class="notification">
+                    <div class="notif-icone"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="notif-contenu">
+                        <span class="notif-date">Rentrée 2026</span>
+                        <h3 class="notif-titre">Passage en 2ème année de BUT GEII — parcours ESE</h3>
+                        <p class="notif-desc">Première année validée ! Ayant particulièrement apprécié la conception et les manipulations en électronique, j'ai choisi le parcours Électronique et Systèmes Embarqués (ESE) pour la suite de mon BUT.</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right notif-fleche"></i>
+                </a>
+
+                <!-- Kart à hélice -->
                 <a href="sae.html" class="notification">
                     <div class="notif-icone"><i class="fa-solid fa-wrench"></i></div>
                     <div class="notif-contenu">
-                        <span class="notif-date">Dernière mise à jour : Récemment</span>
-                        <h3 class="notif-titre">SAE : Kart à hélice</h3>
+                        <span class="notif-date">SAÉ · Semestre 2</span>
+                        <h3 class="notif-titre">SAÉ : Kart à hélice</h3>
                         <p class="notif-desc">Le projet 3 est actuellement en phase de vérification (dimensionnement mécanique et tests moteur).</p>
                     </div>
                     <i class="fa-solid fa-chevron-right notif-fleche"></i>
                 </a>
 
-                <!-- Actu 3 : SafeBaby (Renvoie vers du-tss.html) -->
-                <a href="sae.html" class="notification" style="border-left-color: #13dbe2;">
-                    <div class="notif-icone" style="background-color: #d1fae5; color: #13dbe2;"><i class="fa-solid fa-baby"></i></div>
+                <!-- Projet Santé -->
+                <a href="sae.html" class="notification">
+                    <div class="notif-icone"><i class="fa-solid fa-baby"></i></div>
                     <div class="notif-contenu">
-                        <span class="notif-date">En cours de développement</span>
+                        <span class="notif-date">DU Technologies au service de la Santé</span>
                         <h3 class="notif-titre">Projet Santé : Sens BéBé</h3>
                         <p class="notif-desc">L'architecture du boîtier intelligent avance. Début de la modélisation sous CATIA.</p>
                     </div>
                     <i class="fa-solid fa-chevron-right notif-fleche"></i>
                 </a>
 
-                <a href="projets-perso.html" class="notification" style="border-left-color: #3b3838;">
-                    <div class="notif-icone" style="background-color: #fee2e2; color: #333030;">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
+                <!-- Projet perso : scooter -->
+                <a href="projets-perso.html" class="notification">
+                    <div class="notif-icone"><i class="fa-solid fa-bolt"></i></div>
                     <div class="notif-contenu">
-                        <span class="notif-date">Nouveau Projet</span>
-                        <h3 class="notif-titre">Projets personnels</h3>
-                        <p class="notif-desc">Réparation Controller Scooter : Le boîtier est enfin ouvert !</p>
-                    </div>
-                    <i class="fa-solid fa-chevron-right notif-fleche"></i>
-                </a>
-
-                <a href="projets-perso.html" class="notification" style="border-left-color: #df6c0e;">
-                    <div class="notif-icone" style="background-color: #fef3c7; color: #df6c0e;">
-                        <i class="fa-solid fa-running"></i>
-                    </div>
-                    <div class="notif-contenu">
-                        <span class="notif-date">Nouvel Objectif Atteint</span>
-                        <h3 class="notif-titre">Projets personnels</h3>
-                        <p class="notif-desc">Course à pied : Premier 10km réalisé en 1h17m23s, le chemin est encore loin !</p>
+                        <span class="notif-date">Projet personnel · Terminé</span>
+                        <h3 class="notif-titre">Scooter électrique réparé</h3>
+                        <p class="notif-desc">Diagnostic réussi : le convertisseur 48V - 12V était en cause. Après son remplacement, le scooter roule de nouveau !</p>
                     </div>
                     <i class="fa-solid fa-chevron-right notif-fleche"></i>
                 </a>
@@ -103,5 +112,15 @@
         </section>
     </main>
 
+    <footer class="pied-de-page">
+        <div><strong>Paul Bernat</strong> · BUT GEII parcours ESE — IUT de Bordeaux · © 2026</div>
+        <nav aria-label="Liens">
+            <a href="https://www.linkedin.com/in/paulbernat" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="cv.pdf" target="_blank" title="CV (PDF)"><i class="fa-solid fa-file-pdf"></i></a>
+            <a href="contact.html" title="Contact"><i class="fa-solid fa-envelope"></i></a>
+        </nav>
+    </footer>
+
+    <script src="lightbox.js" defer></script>
 </body>
 </html>
