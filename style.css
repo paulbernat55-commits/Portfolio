@@ -1243,3 +1243,51 @@ html.lb-bloque, html.lb-bloque body { overflow: hidden; }
 
 .bloc-projet p { margin: 0 0 12px; }
 .bloc-projet .liste-config { margin-bottom: 4px; }
+
+/* Titre d'un second bloc sur une même page (ex. DU TSS sur la page SAÉ) */
+.titre-bloc { font-size: clamp(1.6rem, 2.8vw, 2.1rem); margin-bottom: 12px; }
+
+/* Page 404 */
+.page-404 { padding: 72px 24px; }
+.page-404 .code-404 {
+    font-family: var(--police-titre);
+    font-size: clamp(4rem, 12vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--bleu-500), var(--bleu-900));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+}
+.page-404 .bouton { margin-top: 12px; }
+
+/* Bouton « retour en haut » (lightbox.js) */
+.retour-haut {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 900;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: var(--bleu-900);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: var(--ombre-forte);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--transition-douce);
+}
+.retour-haut.visible { opacity: 1; visibility: visible; transform: none; }
+.retour-haut:hover { background: var(--bleu-500); }
+.retour-haut:focus-visible { outline: 3px solid var(--bleu-400); outline-offset: 3px; }
+@media screen and (max-width: 768px) { .retour-haut { right: 14px; bottom: 14px; } }
+
+/* Mobile : évite le léger défilement horizontal (largeur 100 % + marges) */
+@media screen and (max-width: 768px) {
+    body > main, body > .conteneur, body > .conteneur-detail { width: auto; }
+}

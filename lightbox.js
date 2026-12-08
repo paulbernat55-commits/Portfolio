@@ -159,3 +159,26 @@
         departX = null;
     });
 })();
+
+/* =========================================
+   BOUTON « RETOUR EN HAUT »
+   Apparaît après avoir fait défiler la page
+   ========================================= */
+(function () {
+    'use strict';
+    var bouton = document.createElement('button');
+    bouton.className = 'retour-haut';
+    bouton.type = 'button';
+    bouton.setAttribute('aria-label', 'Revenir en haut de la page');
+    bouton.innerHTML = '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
+    document.body.appendChild(bouton);
+
+    function maj() { bouton.classList.toggle('visible', window.scrollY > 600); }
+    window.addEventListener('scroll', maj, { passive: true });
+    maj();
+
+    bouton.addEventListener('click', function () {
+        var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' });
+    });
+})();
