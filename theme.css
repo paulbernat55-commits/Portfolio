@@ -1,0 +1,436 @@
+/* =========================================================
+   THEME « CIRCUIT » — Portfolio Paul Bernat
+   Chargé en dernier sur chaque page : harmonise l'ensemble.
+   Encre bleu nuit, bleu cobalt, papier clair, pistes de circuit.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+    --encre: #0e1e3a;        /* bleu nuit : navbar, hero, titres */
+    --encre-2: #16294d;
+    --cobalt: #2152e0;       /* action, liens, marqueurs */
+    --cobalt-fonce: #1a41b3;
+    --ciel: #e9effb;         /* teinte de fond légère */
+    --papier: #f5f7fa;       /* fond de page */
+    --trait: #d8e0ec;        /* filets et bordures */
+    --signal: #22c3e6;       /* pistes du circuit, focus */
+    --texte: #2b3a52;
+    --texte-doux: #5d6b82;
+
+    /* on remappe les variables de style.css */
+    --bleu-900: var(--encre);
+    --bleu-800: var(--encre-2);
+    --bleu-700: var(--cobalt-fonce);
+    --bleu-600: var(--cobalt);
+    --bleu-500: var(--cobalt);
+    --bleu-400: #6f92ee;
+    --bleu-200: #c3d2f5;
+    --bleu-100: #dbe5f8;
+    --bleu-50: var(--ciel);
+    --couleur-primaire: var(--cobalt);
+    --couleur-secondaire: var(--encre);
+    --couleur-fond: var(--papier);
+    --couleur-bordure: var(--trait);
+    --couleur-texte: var(--texte);
+    --couleur-texte-clair: var(--texte-doux);
+
+    --police-titre: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+    --police-texte: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --r-grand: 14px;   /* grands blocs, médias */
+    --r-moyen: 10px;   /* encarts */
+    --r-petit: 6px;    /* boutons, étiquettes */
+    --ombre-legere: 0 1px 2px rgba(14, 30, 58, 0.06);
+    --ombre-forte: 0 10px 28px -12px rgba(14, 30, 58, 0.28);
+}
+
+/* ---------- Base ---------- */
+body {
+    background: var(--papier);
+    font-family: var(--police-texte);
+    color: var(--texte);
+    font-size: 16.5px;
+    line-height: 1.7;
+}
+body > main { animation: none; }
+
+h1, h2, h3, h4 {
+    font-family: var(--police-titre);
+    color: var(--encre);
+    letter-spacing: -0.005em;
+    font-stretch: 100%;
+}
+h1 { font-weight: 800; font-stretch: 112%; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.1; }
+h3 { font-weight: 700; }
+
+p, li { max-width: 75ch; }
+a { color: var(--cobalt); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+/* ---------- Navigation ---------- */
+.navbar {
+    background: var(--encre);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.navbar .logo { font-family: var(--police-titre); font-stretch: 110%; font-weight: 700; }
+.navbar .logo .logo-initiales {
+    background: none;
+    border: 1.5px solid var(--signal);
+    color: #fff;
+    border-radius: 8px;
+    box-shadow: none;
+    font-stretch: 100%;
+}
+.navbar .logo .logo-sous-titre { font-family: var(--police-texte); font-stretch: 100%; }
+.navbar ul a {
+    border-radius: 0;
+    padding: 22px 12px 20px;
+    color: rgba(255, 255, 255, 0.72);
+    border-bottom: 2px solid transparent;
+}
+.navbar ul a:hover { background: none; color: #fff; border-bottom-color: rgba(255, 255, 255, 0.35); }
+.navbar ul a.actif {
+    background: none;
+    box-shadow: none;
+    color: #fff;
+    border-bottom-color: var(--signal);
+}
+
+/* ---------- Conteneurs : la page respire, sans grande carte blanche ---------- */
+.conteneur, .conteneur-detail {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 40px 32px 24px;
+    margin: 0 auto;
+}
+body > .conteneur-detail + .conteneur-detail,
+body > main + .conteneur-detail { border-top: 1px solid var(--trait); padding-top: 48px; }
+
+.introduction {
+    background: none;
+    border-left: 3px solid var(--cobalt);
+    border-radius: 0;
+    padding: 4px 0 4px 20px;
+    font-size: 1.12em;
+    color: var(--texte);
+    max-width: 75ch;
+}
+
+/* ---------- Titres de section : filet + pastille « via » ---------- */
+.section-detail { margin-top: 64px; }
+.section-detail h2,
+.titre-actu {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-stretch: 106%;
+    text-align: left;
+    border-bottom: 1px solid var(--trait);
+    padding-bottom: 12px;
+    margin: 0 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.section-detail h2::after { display: none; }
+.section-detail h2::before,
+.titre-actu::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 3px solid var(--cobalt);
+    background: var(--papier);
+}
+.titre-actu .icone-pulse { display: none; }
+.section-detail ul li::before {
+    width: 6px; height: 6px; border-radius: 50%;
+    transform: none; top: 0.7em; left: 6px;
+}
+
+/* ---------- Boutons ---------- */
+.bouton, .bouton-retour, .doc-btn, .formulaire-contact button {
+    border-radius: var(--r-petit);
+    font-family: var(--police-texte);
+    font-weight: 600;
+    box-shadow: none;
+}
+.bouton:hover, .doc-btn:hover { transform: none; box-shadow: none; }
+.bouton-primaire { background: var(--cobalt); }
+.bouton-primaire:hover { background: var(--cobalt-fonce); }
+.bouton-retour { background: transparent; color: var(--encre); border: 1px solid var(--trait); }
+.bouton-retour:hover { background: var(--encre); color: #fff; transform: none; }
+.doc-btn { background: #fff; color: var(--encre); border: 1px solid var(--trait); }
+.doc-btn:hover { background: var(--encre); color: #fff; border-color: var(--encre); }
+
+/* ---------- HERO (accueil) : le circuit ---------- */
+.hero {
+    background: var(--encre);
+    border-radius: var(--r-grand);
+    padding: 64px 56px;
+    gap: 56px;
+    isolation: isolate;
+}
+.hero::before { display: none; }
+.hero-circuit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+.hero-circuit .piste {
+    fill: none;
+    stroke: var(--signal);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.55;
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: tracerPiste 2.4s cubic-bezier(.6,0,.2,1) 0.2s forwards;
+}
+.hero-circuit .piste.p2 { animation-delay: 0.45s; opacity: 0.35; }
+.hero-circuit .piste.p3 { animation-delay: 0.7s; opacity: 0.25; }
+.hero-circuit .via {
+    fill: var(--encre);
+    stroke: var(--signal);
+    stroke-width: 1.6;
+    opacity: 0;
+    animation: allumerVia 0.4s ease-out forwards;
+    animation-delay: 2.2s;
+}
+.hero-circuit .pastille { fill: rgba(34, 195, 230, 0.18); stroke: rgba(34, 195, 230, 0.5); stroke-width: 1; opacity: 0; animation: allumerVia 0.4s ease-out 2.3s forwards; }
+@keyframes tracerPiste { to { stroke-dashoffset: 0; } }
+@keyframes allumerVia { to { opacity: 1; } }
+
+.hero-surtitre {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #d6e2fb;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--r-petit);
+    padding: 6px 12px;
+}
+.hero-surtitre .point { background: #3ddc84; box-shadow: 0 0 0 3px rgba(61, 220, 132, 0.22); }
+.hero h1 {
+    font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+    font-stretch: 118%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+.hero h1 span {
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 500;
+    font-stretch: 100%;
+    font-size: 0.42em;
+    letter-spacing: 0;
+    margin-top: 14px;
+}
+.hero-texte { color: rgba(255, 255, 255, 0.78); max-width: 52ch; }
+.bouton-contour { border-color: rgba(255, 255, 255, 0.3); background: transparent; }
+.bouton-contour:hover { background: rgba(255, 255, 255, 0.1); }
+.hero-image {
+    border-radius: var(--r-moyen);
+    border: 1px solid rgba(34, 195, 230, 0.35);
+    box-shadow: 0 0 0 6px rgba(34, 195, 230, 0.06), 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+}
+
+/* Chiffres clés : une seule bande à filets, pas quatre cartes */
+.chiffres-cles {
+    gap: 0;
+    margin-top: 0;
+    border: 1px solid var(--trait);
+    border-top: 0;
+    border-radius: 0 0 var(--r-grand) var(--r-grand);
+    background: #fff;
+    margin-left: 18px;
+    margin-right: 18px;
+}
+.chiffre {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    border-left: 1px solid var(--trait);
+    padding: 20px 24px;
+}
+.chiffre:first-child { border-left: 0; }
+.chiffre i { display: none; }
+.chiffre strong { font-stretch: 108%; font-size: 1.08rem; }
+
+/* ---------- Actualités : une liste à filets ---------- */
+.section-actualites { margin-top: 64px; }
+.sous-titre-actu { margin-top: -12px; }
+.liste-notifications { gap: 0; border-top: 1px solid var(--trait); }
+.notification {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--trait);
+    border-radius: 0;
+    padding: 20px 8px;
+    position: relative;
+}
+a.notification[href]:hover { transform: none; box-shadow: none; background: rgba(33, 82, 224, 0.04); }
+.notification.a-la-une { background: none; }
+.notification.a-la-une::before {
+    content: '';
+    position: absolute;
+    left: -14px; top: 20px; bottom: 20px;
+    width: 3px;
+    background: var(--cobalt);
+    border-radius: 2px;
+}
+.notif-icone {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--trait);
+    color: var(--cobalt);
+}
+.notification.a-la-une .notif-icone,
+a.notification[href]:hover .notif-icone { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.notif-date {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--texte-doux);
+}
+.badge-nouveau { border-radius: var(--r-petit); letter-spacing: 0; padding: 1px 8px; font-weight: 600; }
+.notif-titre { font-family: var(--police-titre); font-stretch: 104%; font-size: 1.12rem; }
+.notif-fleche { color: var(--trait); }
+
+/* ---------- Cartes compétences ---------- */
+.carte {
+    border-radius: var(--r-grand);
+    box-shadow: none;
+    border: 1px solid var(--trait);
+    background: #fff;
+}
+.carte::before { height: 3px; background: var(--cobalt); }
+.carte h2 { font-stretch: 112%; font-weight: 800; }
+.carte:hover { transform: none; box-shadow: var(--ombre-forte); border-color: var(--bleu-200); }
+.infobulle { background: var(--encre); }
+
+/* ---------- Blocs de projet ---------- */
+.projet-bloc, .projet-focus, .bloc-projet {
+    border-radius: var(--r-grand);
+    box-shadow: none;
+    border: 1px solid var(--trait);
+    background: #fff;
+}
+.projet-bloc:hover { transform: none; box-shadow: var(--ombre-forte); border-color: var(--bleu-200); }
+.projet-bloc h3, .bloc-projet h3 { font-stretch: 106%; }
+.bloc-projet { border-left: 1px solid var(--trait) !important; }
+.bloc-texte, .projet-info-cles {
+    background: #fff;
+    border: 1px solid var(--trait);
+    border-left: 3px solid var(--cobalt);
+    border-radius: var(--r-moyen);
+    box-shadow: none;
+}
+
+/* Étiquettes */
+.tag, .tag-mini, .badge-technique, .badge-skill {
+    border-radius: var(--r-petit);
+    box-shadow: none;
+    font-family: var(--police-texte);
+    letter-spacing: 0;
+    font-weight: 600;
+}
+.tag { background: var(--ciel); color: var(--cobalt-fonce); border: 1px solid var(--bleu-100); }
+.tag:hover { transform: none; background: var(--cobalt); color: #fff; }
+.tag-mini { font-size: 0.82em; }
+
+/* Fiches de configuration : libellés en minuscules, pas de police mono */
+.liste-config li span {
+    font-family: var(--police-texte);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+.section-detail ul.liste-config li { background: #fff; border-color: var(--trait); border-radius: var(--r-moyen); }
+
+/* ---------- Médias ---------- */
+.conteneur-image, .galerie-media img, .galerie-media video, .image-projet,
+.image-galerie, .image-projet-large, .video-container {
+    border-radius: var(--r-moyen);
+    box-shadow: none;
+}
+.conteneur-image { border: 1px solid var(--trait); }
+.image-projet:hover, .image-galerie:hover { transform: none; box-shadow: var(--ombre-forte); }
+.conteneur-image:hover img { transform: scale(1.03); }
+.description-image { background: rgba(14, 30, 58, 0.9); font-weight: 500; }
+.lb-play { background: rgba(14, 30, 58, 0.78); border-color: var(--signal); }
+
+/* ---------- Profil ---------- */
+.en-tete-profil {
+    background: var(--encre);
+    border-radius: var(--r-grand);
+}
+.photo-profil { border: 3px solid #fff; box-shadow: 0 0 0 1px var(--signal), 0 0 0 8px rgba(34, 195, 230, 0.12); }
+.texte-profil h2 { font-stretch: 116%; font-weight: 800; }
+.etiquette-statut { border-radius: var(--r-petit); }
+.frise-chronologique { border-left: 2px solid var(--trait); }
+.icone-frise { box-shadow: 0 0 0 5px var(--papier); background: var(--cobalt); }
+.date-frise { font-family: var(--police-texte); font-weight: 600; }
+.contenu-frise { box-shadow: none; border-radius: var(--r-moyen); }
+.contenu-frise:hover { transform: none; box-shadow: var(--ombre-forte); }
+.etape-frise.etape-actuelle .contenu-frise { background: #fff; border-color: var(--cobalt); }
+.badge-en-cours { text-transform: none; letter-spacing: 0; border-radius: var(--r-petit); font-size: 0.78rem; }
+.badge-skill { background: #fff; border-color: var(--trait); color: var(--encre); }
+
+/* ---------- Contact ---------- */
+.carte-info { box-shadow: none; border-radius: var(--r-moyen); }
+.carte-info:hover { transform: none; box-shadow: var(--ombre-forte); }
+.carte-info .icone-cercle { border-radius: 50%; }
+.boite-formulaire { background: #fff; border-radius: var(--r-grand); }
+.formulaire-contact input, .formulaire-contact textarea { border-radius: var(--r-petit); border-color: var(--trait); }
+.formulaire-contact button:hover { transform: none; box-shadow: none; }
+
+/* ---------- Pied de page ---------- */
+.pied-de-page { background: var(--encre); border-top: 2px solid var(--cobalt); }
+.pied-de-page nav a { border-radius: 50%; }
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 980px) {
+    .navbar ul a { padding: 10px 12px 8px; }
+    .chiffres-cles { margin-left: 0; margin-right: 0; border-top: 1px solid var(--trait); border-radius: var(--r-grand); margin-top: 16px; }
+    .chiffre:nth-child(3) { border-left: 0; }
+    .chiffre:nth-child(n+3) { border-top: 1px solid var(--trait); }
+}
+@media screen and (max-width: 768px) {
+    .conteneur, .conteneur-detail { padding: 24px 16px; margin: 0; }
+    .hero { padding: 40px 24px; }
+    .notification.a-la-une::before { left: -8px; }
+}
+@media screen and (max-width: 480px) {
+    .chiffre { border-left: 0; }
+    .chiffre:nth-child(n+2) { border-top: 1px solid var(--trait); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-circuit .piste { stroke-dashoffset: 0; }
+    .hero-circuit .via, .hero-circuit .pastille { opacity: 1; }
+}
+
+/* Une seule marque par titre : la pastille remplace les icônes */
+.section-detail h2 > i, .section-detail h2 > svg { display: none; }
+
+/* Profil sur mobile : photo au-dessus, texte en pleine largeur */
+@media screen and (max-width: 768px) {
+    .en-tete-profil { flex-direction: column; align-items: center; gap: 20px; }
+    .texte-profil { flex: 1 1 auto !important; width: 100%; }
+    .texte-profil h2 { font-size: 1.9em; }
+    .photo-profil { width: 140px; height: 140px; }
+}
