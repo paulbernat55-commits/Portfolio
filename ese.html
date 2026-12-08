@@ -63,7 +63,11 @@
                             <button type="button" class="bouton bouton-secondaire" id="bras-reset">Réinitialiser</button>
                         </div>
                     </div>
-                    <p class="scene-aide">Faites glisser pour tourner autour du bras, molette pour zoomer. Modèle simplifié qui reproduit les 4 mouvements du bras du TP.</p>
+                    <div class="oscillo">
+                        <canvas id="bras-pwm" width="560" height="120" aria-hidden="true"></canvas>
+                        <p id="bras-pwm-texte" aria-live="polite">Signal envoyé au servo 1 (base)</p>
+                    </div>
+                    <p class="scene-aide">Faites glisser pour tourner autour de la scène, molette pour zoomer, survolez un élément pour savoir à quoi il sert. Chaque mouvement de curseur envoie un paquet du téléphone au Raspberry Pi puis au bras. Modèle simplifié.</p>
                 </div>
 
                 <div class="tp-texte">
@@ -109,26 +113,48 @@
             <div class="tp-grille">
                 <div class="tp-scene">
                     <div class="scene-3d" id="scene-carte" role="img" aria-label="Modèle 3D de la carte audio STM32"></div>
-                    <div class="commandes commandes-carte" aria-label="Boutons de la carte">
-                        <p class="carte-etat" id="carte-etat" aria-live="polite">Notes : signal carré · Prête</p>
-                        <div class="pave">
-                            <button type="button" class="bp bp-haut" data-bp="haut" title="Choisir l'entrée">BP_UP<span>entrée</span></button>
-                            <button type="button" class="bp bp-gauche" data-bp="gauche" title="Choisir la fonction">BP_LEFT<span>fonction</span></button>
-                            <button type="button" class="bp bp-droite" data-bp="droite" title="Activer un timer">BP_RIGHT<span>timer</span></button>
-                            <button type="button" class="bp bp-bas" data-bp="bas" title="Jouer la note suivante">BP_DOWN<span>note</span></button>
+                    <div class="commandes commandes-carte" aria-label="Commandes de la carte">
+                        <div class="carte-haut">
+                            <p class="carte-etat" id="carte-etat" aria-live="polite">Notes : signal carré · Prise jack</p>
+                            <div class="pave">
+                                <button type="button" class="bp bp-haut" data-bp="haut" title="Choisir l'entrée">BP_UP<span>entrée</span></button>
+                                <button type="button" class="bp bp-gauche" data-bp="gauche" title="Choisir la fonction">BP_LEFT<span>fonction</span></button>
+                                <button type="button" class="bp bp-droite" data-bp="droite" title="Activer un timer">BP_RIGHT<span>timer</span></button>
+                                <button type="button" class="bp bp-bas" data-bp="bas" title="Jouer la note suivante">BP_DOWN<span>note</span></button>
+                            </div>
+                        </div>
+                        <div class="pots">
+                            <label><span id="pot1-nom">P1 · volume K</span> <output id="pot1-valeur">0,50</output>
+                                <input type="range" id="pot1" min="0" max="100" step="1"></label>
+                            <label><span id="pot2-nom">P2 · gain écho a</span> <output id="pot2-valeur">0,73</output>
+                                <input type="range" id="pot2" min="0" max="100" step="1"></label>
+                            <label><span id="pot3-nom">P3 · retard écho</span> <output id="pot3-valeur">400 ms</output>
+                                <input type="range" id="pot3" min="0" max="100" step="1"></label>
+                        </div>
+                        <fieldset class="filtre-sortie">
+                            <legend>Filtre de sortie</legend>
+                            <label><input type="radio" name="filtre-sortie" value="0" checked> 20 kHz</label>
+                            <label><input type="radio" name="filtre-sortie" value="1"> 4 kHz</label>
+                            <label><input type="radio" name="filtre-sortie" value="2"> Off</label>
+                            <button type="button" class="bouton bouton-secondaire" id="carte-muet">Couper le son</button>
+                        </fieldset>
+                        <div class="oscillo oscillo-large">
+                            <canvas id="carte-scope" width="640" height="140" aria-hidden="true"></canvas>
+                            <p>Sortie du DAC, comme à l'oscilloscope</p>
                         </div>
                     </div>
-                    <p class="scene-aide">Montez le son, puis appuyez sur BP_DOWN pour jouer les notes Do, Ré, Mi… BP_LEFT change de fonction : signal carré, dents de scie, écho ou filtre. Vous pouvez aussi cliquer sur les boutons du modèle 3D. Simulation dans le navigateur.</p>
+                    <p class="scene-aide">Montez le son de votre appareil. BP_DOWN joue Do, Ré, Mi… en signal carré. BP_LEFT passe aux fonctions suivantes : dents de scie, restitution de la musique du téléphone, écho, filtres d'ordre 1 et 2. BP_UP change d'entrée (jack, GBF à 500 Hz, micro, Bluetooth). Survolez un composant pour savoir à quoi il sert. Simulation dans le navigateur.</p>
                 </div>
 
                 <div class="tp-texte">
                     <p>Projet du semestre 3 sur une carte audio développée au département GEII, autour d'un microcontrôleur <strong>STM32F413</strong>. Un téléphone envoie un son par la prise jack, et la carte le traite en temps réel.</p>
                     <ul>
-                        <li><strong>Entrées :</strong> prise jack, GBF, micro ou Bluetooth, choisies par un multiplexeur.</li>
-                        <li><strong>Échantillonnage :</strong> timers sous interruption à 8 kHz (téléphonie) et 44,1 kHz (hi-fi), conversion par l'ADC et restitution par le DAC.</li>
-                        <li><strong>Traitements :</strong> réglage du volume, génération d'écho avec un buffer circulaire, filtres numériques du 1er et du 2e ordre.</li>
-                        <li><strong>Synthèse :</strong> génération des notes de la gamme en signal carré et en dents de scie.</li>
-                        <li><strong>Interface :</strong> quatre boutons-poussoirs et un écran OLED.</li>
+                        <li><strong>Entrées :</strong> prise jack, BNC pour le GBF, micro ou Bluetooth, chacune avec son préampli. Le multiplexeur MAX4614 choisit la voie, une LED indique laquelle.</li>
+                        <li><strong>Acquisition :</strong> filtre anti-repliement puis ADC 12 bits, déclenché par un timer sous interruption à 44,1 kHz (hi-fi) ou 8,1 kHz (voix), avec transfert par DMA.</li>
+                        <li><strong>Écho :</strong> y<sub>k</sub> = u<sub>k</sub> + a·y<sub>k−N</sub>, avec un buffer circulaire en RAM. Les 3 potentiomètres règlent le volume K, le gain a et le retard (0,1 à 1 s).</li>
+                        <li><strong>Filtres :</strong> passe-bas d'ordre 1 discrétisé par la méthode de Tustin, puis Butterworth d'ordre 2. La fréquence de coupure varie de 20 kHz à 20 Hz sur une échelle logarithmique.</li>
+                        <li><strong>Restitution :</strong> DAC 12 bits, filtre de sortie au choix (20 kHz, 4 kHz ou aucun), puis casque, haut-parleur ou BNC.</li>
+                        <li><strong>Interface :</strong> 4 boutons-poussoirs sous interruption et un écran OLED.</li>
                     </ul>
                     <div class="tags-container">
                         <span class="tag">STM32F413</span>
@@ -137,6 +163,7 @@
                         <span class="tag">Keil</span>
                         <span class="tag">ADC / DAC</span>
                         <span class="tag">Interruptions & timers</span>
+                        <span class="tag">DMA</span>
                         <span class="tag">Filtrage numérique</span>
                     </div>
                 </div>

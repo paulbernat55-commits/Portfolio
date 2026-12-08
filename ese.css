@@ -135,3 +135,47 @@
 /* Étiquettes (la page ESE n'a pas les styles intégrés des pages projets) */
 .tags-container { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags-container .tag { padding: 5px 12px; font-size: 0.86rem; }
+
+/* Bulle d'information au survol des composants 3D */
+.scene-3d .bulle-3d {
+    position: absolute;
+    z-index: 5;
+    max-width: 240px;
+    padding: 10px 12px;
+    background: rgba(14, 30, 58, 0.94);
+    color: #e6eefb;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    border-radius: 8px;
+    border: 1px solid rgba(34, 195, 230, 0.4);
+    pointer-events: none;
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+}
+.scene-3d .bulle-3d strong { display: block; color: #fff; margin-bottom: 2px; }
+
+/* Oscilloscopes */
+.oscillo { margin-top: 14px; }
+.oscillo canvas { display: block; width: 100%; height: auto; border-radius: var(--r-moyen); border: 1px solid #1d2a44; }
+.oscillo p { margin: 6px 0 0; font-size: 0.86rem; color: var(--texte-doux); }
+.commandes .oscillo { grid-column: 1 / -1; margin-top: 4px; }
+
+/* Commandes de la carte audio */
+.commandes-carte { grid-template-columns: 1fr; gap: 16px; }
+.carte-haut { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px; }
+.pots label { font-size: 0.88rem; }
+.pots label.inactif { opacity: 0.45; }
+.filtre-sortie {
+    border: 0; padding: 0; margin: 0;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+}
+.filtre-sortie legend { float: left; font-weight: 600; color: var(--encre); margin-right: 6px; font-size: 0.92rem; }
+.filtre-sortie label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 0.92rem; }
+.filtre-sortie input { accent-color: var(--cobalt); }
+.filtre-sortie .bouton { margin-left: auto; padding: 7px 14px; font-size: 0.88rem; cursor: pointer; }
+
+@media screen and (max-width: 560px) {
+    .carte-haut { flex-direction: column; }
+    .pots { grid-template-columns: 1fr; }
+    .filtre-sortie .bouton { margin-left: 0; }
+}
