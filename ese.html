@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcours ESE : travaux pratiques | Paul Bernat</title>
+    <meta name="description" content="Travaux pratiques du parcours ESE (Électronique et Systèmes Embarqués) de Paul Bernat : bras robotisé piloté par Raspberry Pi et carte audio STM32, à manipuler en 3D.">
+    <meta name="author" content="Paul Bernat">
+    <meta name="theme-color" content="#0b1a33">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://paulbernat55-commits.github.io/Portfolio/ese.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Paul Bernat">
+    <meta property="og:title" content="Parcours ESE : travaux pratiques | Paul Bernat">
+    <meta property="og:description" content="Travaux pratiques du parcours ESE (Électronique et Systèmes Embarqués) de Paul Bernat : bras robotisé piloté par Raspberry Pi et carte audio STM32, à manipuler en 3D.">
+    <meta property="og:url" content="https://paulbernat55-commits.github.io/Portfolio/ese.html">
+    <meta property="og:image" content="https://paulbernat55-commits.github.io/Portfolio/profil.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="ese.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo"><span class="logo-initiales">PB</span>Paul Bernat<span class="logo-sous-titre">BUT GEII · ESE</span></a>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="profil.html">Profil</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="sae.html">Projets formation</a></li>
+            <li><a href="ese.html" class="actif">ESE</a></li>
+            <li><a href="projets-perso.html">Projets personnels</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="conteneur">
+
+        <h1>Parcours ESE : mes travaux pratiques</h1>
+        <p class="introduction">En 2ème année de BUT GEII, je suis le parcours Électronique et Systèmes Embarqués. Voici les TP de ce parcours, avec pour chacun un modèle 3D que vous pouvez manipuler pour comprendre ce que fait le système.</p>
+
+        <!-- TP 1 : bras robotisé -->
+        <section class="section-detail tp" id="bras-robot">
+            <h2>Bras robotisé piloté par Raspberry Pi</h2>
+
+            <div class="tp-grille">
+                <div class="tp-scene">
+                    <div class="scene-3d" id="scene-bras" role="img" aria-label="Modèle 3D du bras robotisé, orientable à la souris"></div>
+                    <div class="commandes" aria-label="Commandes du bras">
+                        <label>Base <output id="bras-base-valeur">0°</output>
+                            <input type="range" id="bras-base" min="-90" max="90" step="1"></label>
+                        <label>Épaule <output id="bras-epaule-valeur">20°</output>
+                            <input type="range" id="bras-epaule" min="-10" max="70" step="1"></label>
+                        <label>Coude <output id="bras-coude-valeur">45°</output>
+                            <input type="range" id="bras-coude" min="0" max="110" step="1"></label>
+                        <label>Pince <output id="bras-pince-valeur">40 %</output>
+                            <input type="range" id="bras-pince" min="0" max="100" step="1"></label>
+                        <div class="commandes-boutons">
+                            <button type="button" class="bouton bouton-primaire" id="bras-demo">Lancer la démo</button>
+                            <button type="button" class="bouton bouton-secondaire" id="bras-reset">Réinitialiser</button>
+                        </div>
+                    </div>
+                    <p class="scene-aide">Faites glisser pour tourner autour du bras, molette pour zoomer. Modèle simplifié qui reproduit les 4 mouvements du bras du TP.</p>
+                </div>
+
+                <div class="tp-texte">
+                    <p>Le bras possède quatre servomoteurs : rotation de la base, épaule, coude et pince. Il est commandé par un Raspberry Pi, et on le pilote depuis un téléphone.</p>
+                    <ol class="chaine">
+                        <li><strong>Téléphone</strong><span>envoie les ordres de mouvement</span></li>
+                        <li><strong>Réseau TCP</strong><span>connexion sur le port 17001</span></li>
+                        <li><strong>Serveur en C</strong><span>sur le Raspberry Pi, attend la connexion et lit les commandes</span></li>
+                        <li><strong>Bibliothèque pigpio</strong><span>génère les signaux de commande</span></li>
+                        <li><strong>Servomoteurs</strong><span>le bras bouge</span></li>
+                    </ol>
+                    <p>Le programme serveur (<code>server.c</code> et le module de trames des servos) est compilé avec <code>make</code> et lié à pigpio et aux threads POSIX.</p>
+                    <div class="tags-container">
+                        <span class="tag">Raspberry Pi</span>
+                        <span class="tag">Langage C</span>
+                        <span class="tag">Sockets TCP</span>
+                        <span class="tag">pigpio</span>
+                        <span class="tag">Servomoteurs</span>
+                        <span class="tag">Linux</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="galerie-media">
+                <div class="conteneur-image">
+                    <video controls muted playsinline preload="metadata" poster="ese-bras-robot-apercu.jpeg">
+                        <source src="ese-bras-robot.mp4" type="video/mp4">
+                        Votre navigateur ne lit pas les vidéos.
+                    </video>
+                    <div class="description-image">Le bras piloté depuis le téléphone</div>
+                </div>
+                <div class="conteneur-image">
+                    <img src="ese-bras-serveur.jpeg" alt="Serveur C lancé sur le Raspberry Pi, en attente de connexion" loading="lazy" decoding="async">
+                    <div class="description-image">Serveur lancé sur le Raspberry Pi, en attente de connexion</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TP 2 : carte audio STM32 -->
+        <section class="section-detail tp" id="carte-audio">
+            <h2>Carte audio STM32 : traitement numérique du signal</h2>
+
+            <div class="tp-grille">
+                <div class="tp-scene">
+                    <div class="scene-3d" id="scene-carte" role="img" aria-label="Modèle 3D de la carte audio STM32"></div>
+                    <div class="commandes commandes-carte" aria-label="Boutons de la carte">
+                        <p class="carte-etat" id="carte-etat" aria-live="polite">Notes : signal carré · Prête</p>
+                        <div class="pave">
+                            <button type="button" class="bp bp-haut" data-bp="haut" title="Choisir l'entrée">BP_UP<span>entrée</span></button>
+                            <button type="button" class="bp bp-gauche" data-bp="gauche" title="Choisir la fonction">BP_LEFT<span>fonction</span></button>
+                            <button type="button" class="bp bp-droite" data-bp="droite" title="Activer un timer">BP_RIGHT<span>timer</span></button>
+                            <button type="button" class="bp bp-bas" data-bp="bas" title="Jouer la note suivante">BP_DOWN<span>note</span></button>
+                        </div>
+                    </div>
+                    <p class="scene-aide">Montez le son, puis appuyez sur BP_DOWN pour jouer les notes Do, Ré, Mi… BP_LEFT change de fonction : signal carré, dents de scie, écho ou filtre. Vous pouvez aussi cliquer sur les boutons du modèle 3D. Simulation dans le navigateur.</p>
+                </div>
+
+                <div class="tp-texte">
+                    <p>Projet du semestre 3 sur une carte audio développée au département GEII, autour d'un microcontrôleur <strong>STM32F413</strong>. Un téléphone envoie un son par la prise jack, et la carte le traite en temps réel.</p>
+                    <ul>
+                        <li><strong>Entrées :</strong> prise jack, GBF, micro ou Bluetooth, choisies par un multiplexeur.</li>
+                        <li><strong>Échantillonnage :</strong> timers sous interruption à 8 kHz (téléphonie) et 44,1 kHz (hi-fi), conversion par l'ADC et restitution par le DAC.</li>
+                        <li><strong>Traitements :</strong> réglage du volume, génération d'écho avec un buffer circulaire, filtres numériques du 1er et du 2e ordre.</li>
+                        <li><strong>Synthèse :</strong> génération des notes de la gamme en signal carré et en dents de scie.</li>
+                        <li><strong>Interface :</strong> quatre boutons-poussoirs et un écran OLED.</li>
+                    </ul>
+                    <div class="tags-container">
+                        <span class="tag">STM32F413</span>
+                        <span class="tag">Langage C</span>
+                        <span class="tag">STM32CubeMX</span>
+                        <span class="tag">Keil</span>
+                        <span class="tag">ADC / DAC</span>
+                        <span class="tag">Interruptions & timers</span>
+                        <span class="tag">Filtrage numérique</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pied-de-page">
+        <div><strong>Paul Bernat</strong> · BUT GEII parcours ESE — IUT de Bordeaux · © 2026</div>
+        <nav aria-label="Liens">
+            <a href="https://www.linkedin.com/in/paulbernat" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="cv.pdf" target="_blank" rel="noopener" title="CV (PDF)"><i class="fa-solid fa-file-pdf"></i></a>
+            <a href="contact.html" title="Contact"><i class="fa-solid fa-envelope"></i></a>
+        </nav>
+    </footer>
+
+    <script src="lightbox.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" defer></script>
+    <script src="ese.js" defer></script>
+</body>
+</html>

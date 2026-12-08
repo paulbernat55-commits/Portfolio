@@ -1,0 +1,137 @@
+/* =========================================================
+   PAGE ESE — mise en page des TP et des modèles 3D
+   ========================================================= */
+.tp { margin-top: 72px; }
+
+.tp-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+
+.scene-3d {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-grand);
+    overflow: hidden;
+    border: 1px solid var(--trait);
+    background:
+        radial-gradient(circle at 50% 35%, #ffffff 0%, #e8eef8 70%);
+    cursor: grab;
+    touch-action: none;
+}
+.scene-3d:active { cursor: grabbing; }
+.scene-3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.scene-erreur { padding: 24px; color: var(--texte-doux); }
+
+.scene-aide { font-size: 0.88rem; color: var(--texte-doux); margin-top: 10px; }
+
+/* Curseurs du bras */
+.commandes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    margin-top: 16px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--trait);
+    border-radius: var(--r-moyen);
+}
+.commandes label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--encre);
+    font-size: 0.95rem;
+}
+.commandes output { font-variant-numeric: tabular-nums; color: var(--cobalt); font-weight: 600; }
+.commandes input[type="range"] { width: 100%; accent-color: var(--cobalt); }
+.commandes-boutons { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+.commandes-boutons .bouton { border: 0; cursor: pointer; font-size: 0.95rem; padding: 10px 18px; }
+.bouton-secondaire { background: #fff; color: var(--encre); border: 1px solid var(--trait) !important; }
+.bouton-secondaire:hover { background: var(--ciel); }
+
+/* Chaîne de commande du bras */
+.chaine {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+    border-left: 2px solid var(--trait);
+    counter-reset: etape;
+}
+.chaine li {
+    position: relative;
+    padding: 0 0 14px 22px;
+    max-width: none;
+}
+.chaine li::before {
+    content: '';
+    position: absolute;
+    left: -7px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--papier);
+    border: 3px solid var(--cobalt);
+}
+.chaine li strong { display: block; color: var(--encre); font-family: var(--police-titre); }
+.chaine li span { color: var(--texte-doux); font-size: 0.95rem; }
+
+.tp-texte code {
+    font-size: 0.88em;
+    background: var(--ciel);
+    color: var(--cobalt-fonce);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+.tp-texte .tags-container { justify-content: flex-start; margin-top: 18px; }
+
+/* Pavé de boutons de la carte audio */
+.commandes-carte { grid-template-columns: 1fr auto; align-items: center; }
+.carte-etat {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-weight: 600;
+    color: var(--encre);
+}
+.pave {
+    display: grid;
+    grid-template-columns: repeat(3, 76px);
+    grid-template-rows: repeat(3, 44px);
+    gap: 6px;
+}
+.bp {
+    border: 1px solid var(--trait);
+    background: var(--papier);
+    border-radius: var(--r-petit);
+    font-family: var(--police-texte);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--encre);
+    cursor: pointer;
+    line-height: 1.1;
+}
+.bp span { display: block; font-weight: 400; color: var(--texte-doux); font-size: 0.7rem; }
+.bp:hover { background: var(--ciel); border-color: var(--bleu-200); }
+.bp:active { background: var(--cobalt); color: #fff; }
+.bp:active span { color: #dbe5f8; }
+.bp-haut { grid-column: 2; grid-row: 1; }
+.bp-gauche { grid-column: 1; grid-row: 2; }
+.bp-droite { grid-column: 3; grid-row: 2; }
+.bp-bas { grid-column: 2; grid-row: 3; }
+
+@media screen and (max-width: 980px) {
+    .tp-grille { grid-template-columns: 1fr; gap: 28px; }
+}
+@media screen and (max-width: 560px) {
+    .commandes { grid-template-columns: 1fr; }
+    .commandes-carte { grid-template-columns: 1fr; justify-items: center; }
+    .carte-etat { text-align: center; }
+}
+
+/* Étiquettes (la page ESE n'a pas les styles intégrés des pages projets) */
+.tags-container { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags-container .tag { padding: 5px 12px; font-size: 0.86rem; }

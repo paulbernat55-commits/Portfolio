@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet 4 : Robot mini-sumo | Paul Bernat</title>
+    <meta name="description" content="SAÉ Robot mini-sumo en BUT GEII parcours ESE : carte électronique sur ATmega328P, capteurs ToF et CNY70, pont en H, routage KiCad et dossiers de conception.">
+    <meta name="author" content="Paul Bernat">
+    <meta name="theme-color" content="#0b1a33">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://paulbernat55-commits.github.io/Portfolio/projet-sumo.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Paul Bernat">
+    <meta property="og:title" content="Projet 4 : Robot mini-sumo | Paul Bernat">
+    <meta property="og:description" content="SAÉ Robot mini-sumo en BUT GEII parcours ESE : carte électronique sur ATmega328P, capteurs ToF et CNY70, pont en H, routage KiCad et dossiers de conception.">
+    <meta property="og:url" content="https://paulbernat55-commits.github.io/Portfolio/projet-sumo.html">
+    <meta property="og:image" content="https://paulbernat55-commits.github.io/Portfolio/profil.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .anime-section {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+
+        /* --- EN-TÊTE : Bouton à gauche et Titre centré au milieu --- */
+        .header-projet {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            min-height: 40px;
+        }
+
+        .header-projet .bouton-retour {
+            position: absolute;
+            left: 0;
+        }
+
+        .header-projet h1 {
+            margin: 0;
+            text-align: center;
+        }
+
+        .section-detail h2 {
+            text-align: center;
+            margin-top: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e3e9f2;
+        }
+
+        /* --- BLOC INTRO (Image à gauche, Infos à droite) --- */
+        .intro-projet {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .intro-image {
+            flex: 1;
+        }
+
+        .intro-image .image-projet-large {
+            margin-bottom: 0;
+        }
+
+        .projet-info-cles {
+            flex: 1;
+            background-color: #f5f8fc;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #1d4ed8;
+        }
+
+        .projet-info-cles ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            text-align: left !important;
+        }
+
+        .projet-info-cles li {
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .projet-info-cles li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- DESIGN DES BLOCS DE TEXTE --- */
+        .bloc-texte {
+            background-color: #f5f8fc;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #1d4ed8;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .bloc-texte p {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .bloc-texte p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- TAGS (LOGICIELS) --- */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .tag {
+            background-color: #1d4ed8;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .tag:hover {
+            transform: scale(1.1);
+            background-color: #1e3a8a;
+        }
+
+        /* --- DOCUMENTS (BOUTONS) --- */
+        .documents-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .doc-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0b1a33;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .doc-btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        /* --- IMAGES ET MEDIAS --- */
+        .image-projet-large {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .galerie-media img, .galerie-media video {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* --- RESPONSIVE : Pour les écrans de smartphones --- */
+        @media (max-width: 768px) {
+            .header-projet {
+                flex-direction: column;
+                position: static;
+                gap: 15px;
+            }
+            .header-projet .bouton-retour {
+                position: static;
+            }
+            .header-projet h1 {
+                text-align: center;
+            }
+            .intro-projet {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo"><span class="logo-initiales">PB</span>Paul Bernat<span class="logo-sous-titre">BUT GEII · ESE</span></a>
+        <ul>
+            <li><a href="index.html" >Accueil</a></li>
+            <li><a href="profil.html">Profil</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="sae.html" class="actif">Projets formation</a></li>
+            <li><a href="ese.html">ESE</a></li>
+            <li><a href="projets-perso.html">Projets personnels</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="conteneur-detail">
+
+        <div class="header-projet anime-section">
+            <a href="sae.html" class="bouton-retour">← Retour aux SAE</a>
+            <h1>Projet 4 : Robot mini-sumo</h1>
+        </div>
+
+        <section class="section-detail">
+
+            <div class="intro-projet anime-section delay-1">
+                <div class="intro-image">
+                    <img src="sumo-pcb-dessus.jpeg" alt="Vue 3D de la carte électronique du robot mini-sumo" class="image-projet-large">
+                </div>
+
+                <div class="projet-info-cles">
+                    <ul>
+                        <li><strong>Acquisition :</strong> 5 capteurs de distance ToF VL53L3CX, 3 capteurs de sol CNY70, récepteur infrarouge TSOP34438</li>
+                        <li><strong>Traitement :</strong> ATmega328P-AU programmé en C/C++ Arduino</li>
+                        <li><strong>Action :</strong> pont en H DRV8835, 2 moteurs GM9</li>
+                        <li><strong>Énergie :</strong> batterie LiPo 2S 500 mAh, régulateur LD1117 5 V</li>
+                        <li><strong>Équipe :</strong> 5 étudiants (équipe 12), semestre 3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="anime-section delay-2">
+                <h2>Présentation du produit</h2>
+                <div class="bloc-texte">
+                    <p>Le robot mini-sumo est un robot autonome qui affronte un adversaire sur un dohyo, une piste ronde noire bordée de blanc. Il doit détecter l'adversaire, le pousser hors de la piste et ne jamais en sortir lui-même. Le départ est donné par une télécommande infrarouge.</p>
+                    <p>Nous avons conçu toute la carte électronique : choix et justification de chaque composant face au cahier des charges, schéma sous KiCad découpé en cinq feuilles (énergie, capteurs, microcontrôleur, moteurs, LED), puis routage d'une carte double face de 70 × 61,6 mm avec plan de masse.</p>
+                </div>
+            </div>
+
+            <div class="anime-section delay-2">
+                <h2>Conception de la carte</h2>
+                <div class="bloc-texte">
+                    <p><strong>Détection de l'adversaire :</strong> cinq capteurs à temps de vol VL53L3CX (trois à l'avant, deux sur les côtés) partagent le même bus I2C. Chacun reçoit sa propre adresse au démarrage grâce à sa broche XSHUT. Portée de 70 cm dans le pire cas, pour 25 cm demandés.</p>
+                    <p><strong>Détection du bord :</strong> trois capteurs CNY70 lisent la bordure blanche. Mesuré sur notre PCB arrière : 0,35 V sur le noir et 4,73 V sur le blanc, soit un seuil de détection très net à 2,5 V.</p>
+                    <p><strong>Moteurs :</strong> le DRV8835 en mode PHASE/ENABLE ne demande qu'une PWM par moteur, ce qui permet de tenir sur le seul timer encore libre de l'ATmega328P.</p>
+                    <p><strong>Sécurité :</strong> protection contre l'inversion de batterie par MOSFET, interrupteur qui commande un MOSFET au lieu de laisser passer le courant du robot, et surveillance de la tension : sous 6,6 V, les moteurs sont coupés et la LED rouge clignote.</p>
+                </div>
+            </div>
+
+            <div class="anime-section delay-3">
+                <h2>Stratégie de combat</h2>
+                <div class="bloc-texte">
+                    <p>Le comportement du robot est décrit par un grafcet : attente du signal de départ, lecture des capteurs, puis selon la situation recul et pivot au bord de la piste, attaque si l'adversaire est devant, pivot vers lui s'il est sur le côté, ou recherche. Un second grafcet surveille la batterie en parallèle.</p>
+                </div>
+            </div>
+
+            <div class="anime-section delay-3">
+                <h2>Logiciels & Technologies utilisés</h2>
+                <div class="tags-container">
+                    <span class="tag">KiCad</span>
+                    <span class="tag">C/C++ Arduino</span>
+                    <span class="tag">Bus I2C</span>
+                    <span class="tag">PWM / Timers</span>
+                    <span class="tag">Simulation Falstad</span>
+                    <span class="tag">Grafcet</span>
+                </div>
+            </div>
+
+            <div class="anime-section delay-3">
+                <h2>Documents livrables</h2>
+                <div class="documents-grid">
+                    <a href="docs/RMS_DDC_EQ12.pdf" target="_blank" rel="noopener" class="doc-btn">📄 DDC électronique</a>
+                    <a href="docs/RMS_DDC_info_EQ12.pdf" target="_blank" rel="noopener" class="doc-btn">📄 DDC informatique</a>
+                    <a href="docs/RMS_DDC_meca_EQ12.pdf" target="_blank" rel="noopener" class="doc-btn">📄 DDC mécanique</a>
+                    <a href="docs/RMS_DDF_EQ12.pdf" target="_blank" rel="noopener" class="doc-btn">📄 DDF</a>
+                    <a href="docs/RMS_PFP_EQ12.pdf" target="_blank" rel="noopener" class="doc-btn">📄 Processus de fabrication</a>
+                    <a href="docs/Schema_SAE_SUMO_EQ12_V2.pdf" target="_blank" rel="noopener" class="doc-btn">📐 Schéma électrique</a>
+                </div>
+            </div>
+
+            <div class="galerie-media">
+                <div class="conteneur-image">
+                    <img src="sumo-synoptique.png" alt="Synoptique électronique du robot" loading="lazy" decoding="async">
+                    <div class="description-image">Synoptique électronique du robot</div>
+                </div>
+
+                <div class="conteneur-image">
+                    <img src="sumo-routage.jpeg" alt="Routage de la carte principale sous KiCad" loading="lazy" decoding="async">
+                    <div class="description-image">Routage de la carte principale sous KiCad</div>
+                </div>
+
+                <div class="conteneur-image">
+                    <img src="sumo-pcb-dessus.jpeg" alt="Carte en 3D, face composants" loading="lazy" decoding="async">
+                    <div class="description-image">Carte en 3D, face composants</div>
+                </div>
+
+                <div class="conteneur-image">
+                    <img src="sumo-pcb-dessous.jpeg" alt="Carte en 3D, face dessous" loading="lazy" decoding="async">
+                    <div class="description-image">Carte en 3D, face dessous</div>
+                </div>
+
+                <div class="conteneur-image">
+                    <img src="sumo-chassis-3d.jpeg" alt="Modèle 3D du châssis" loading="lazy" decoding="async">
+                    <div class="description-image">Modèle 3D du châssis</div>
+                </div>
+
+                <div class="conteneur-image">
+                    <img src="sumo-chassis-face.jpeg" alt="Châssis vu de face" loading="lazy" decoding="async">
+                    <div class="description-image">Châssis vu de face</div>
+                </div>
+
+                <div class="conteneur-image">
+                    <img src="sumo-grafcet.png" alt="Grafcet de combat et de sécurité batterie" loading="lazy" decoding="async">
+                    <div class="description-image">Grafcet de combat et de sécurité batterie</div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="pied-de-page">
+        <div><strong>Paul Bernat</strong> · BUT GEII parcours ESE — IUT de Bordeaux · © 2026</div>
+        <nav aria-label="Liens">
+            <a href="https://www.linkedin.com/in/paulbernat" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="cv.pdf" target="_blank" rel="noopener" title="CV (PDF)"><i class="fa-solid fa-file-pdf"></i></a>
+            <a href="contact.html" title="Contact"><i class="fa-solid fa-envelope"></i></a>
+        </nav>
+    </footer>
+
+    <script src="lightbox.js" defer></script>
+</body>
+</html>
