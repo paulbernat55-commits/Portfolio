@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot mini-sumo · Paul Bernat</title>
+<meta name="description" content="Un robot autonome qui doit repérer son adversaire sur un dohyo, le pousser dehors et ne jamais sortir lui-même. Nous avons conçu toute sa carte électronique, du choix des composants au routage.">
+<meta property="og:title" content="Robot mini-sumo · Paul Bernat">
+<meta property="og:description" content="Un robot autonome qui doit repérer son adversaire sur un dohyo, le pousser dehors et ne jamais sortir lui-même. Nous avons conçu toute sa carte électronique, du choix des composants au routage.">
+<meta property="og:image" content="https://paulbernat55-commits.github.io/Portfolio/sumo-robots.jpeg">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=B612:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-int">
+<a class="barre-nom" href="index.html">Paul Bernat</a>
+<nav aria-label="Navigation principale"><a href="index.html#projets">Projets</a><a href="index.html#parcours">Parcours</a><a href="index.html#competences">Compétences</a><a href="index.html#contact">Contact</a><a href="../index.html">Version 1</a></nav>
+<a class="barre-cv" href="../cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+</div></header>
+<main id="contenu">
+
+<div class="projet-tete">
+<p class="fil"><a href="index.html#projets">Nomenclature</a> / Robot mini-sumo</p>
+<div class="projet-cadre">
+  <div class="projet-intro">
+    <span class="rep">P4 · SAÉ · semestre 3 · 2026</span>
+    <h1>Robot mini-sumo</h1>
+    <p class="resume">Un robot autonome qui doit repérer son adversaire sur un dohyo, le pousser dehors et ne jamais sortir lui-même. Nous avons conçu toute sa carte électronique, du choix des composants au routage.</p>
+    <dl class="fiche-tech"><div><dt>Acquisition</dt><dd>5 capteurs de distance VL53L3CX, 3 capteurs de sol CNY70, récepteur infrarouge TSOP34438</dd></div><div><dt>Traitement</dt><dd>ATmega328P-AU programmé en C/C++ Arduino</dd></div><div><dt>Action</dt><dd>Pont en H DRV8835, 2 moteurs GM9</dd></div><div><dt>Énergie</dt><dd>Batterie LiPo 2S 500 mAh, régulateur LD1117 5 V</dd></div><div><dt>Équipe</dt><dd>5 étudiants, équipe 12</dd></div><div><dt>Carte</dt><dd>Double face, 70 × 61,6 mm</dd></div></dl>
+  </div>
+  <div class="projet-media"><img src="../sumo-robots.jpeg" alt="Robot mini-sumo" fetchpriority="high"></div>
+</div>
+</div>
+<div class="article">
+<section class="bloc"><h2>La carte, en vrai</h2><div class="bloc-corps"><div class="visionneuse"><div><div class="carte-zone" id="carte"></div><div class="carte-legende"><p>Rendu du fichier KiCad. Cliquez un composant ou une ligne de la liste.</p><div class="vues" role="group" aria-label="Vue de la carte"><button type="button" data-vue="dessus" aria-pressed="true">Dessus</button><button type="button" data-vue="dessous" aria-pressed="false">Dessous</button><button type="button" data-vue="cuivre" aria-pressed="false">Cuivre</button></div></div></div><div><div class="fiche-composant" id="fiche" aria-live="polite"><p class="vide">Sélectionnez un composant.</p></div><div class="liste-composants" style="margin-top:14px"><table><thead><tr><th>Repère</th><th>Valeur</th><th>Rôle</th></tr></thead><tbody id="liste"></tbody></table></div></div></div></div></section><section class="bloc"><h2>Le produit</h2><div class="bloc-corps"><p>Le robot mini-sumo affronte un adversaire sur un dohyo, une piste ronde noire bordée de blanc. Il doit détecter l’adversaire, le pousser hors de la piste et ne jamais en sortir lui-même. Le départ est donné par une télécommande infrarouge.</p><p>Nous avons conçu toute la carte électronique : choix et justification de chaque composant face au cahier des charges, schéma sous KiCad découpé en cinq feuilles (énergie, capteurs, microcontrôleur, moteurs, LED), puis routage d’une carte double face de 70 × 61,6 mm avec plan de masse.</p></div></section><section class="bloc"><h2>Conception</h2><div class="bloc-corps"><h3>Détection de l’adversaire</h3><p>Cinq capteurs à temps de vol VL53L3CX (trois à l’avant, deux sur les côtés) partagent le même bus I2C. Chacun reçoit sa propre adresse au démarrage grâce à sa broche XSHUT. Portée de 70 cm dans le pire cas, pour 25 cm demandés.</p><h3>Détection du bord</h3><p>Trois capteurs CNY70 lisent la bordure blanche. Mesuré sur notre PCB arrière : 0,35 V sur le noir et 4,73 V sur le blanc, soit un seuil de détection très net à 2,5 V.</p><h3>Moteurs</h3><p>Le DRV8835 en mode PHASE/ENABLE ne demande qu’une PWM par moteur, ce qui permet de tenir sur le seul timer encore libre de l’ATmega328P.</p><h3>Sécurité</h3><p>Protection contre l’inversion de batterie par MOSFET, interrupteur qui commande un MOSFET au lieu de laisser passer le courant du robot, et surveillance de la tension : sous 6,6 V, les moteurs sont coupés et la LED rouge clignote.</p></div></section><section class="bloc"><h2>Stratégie de combat</h2><div class="bloc-corps"><p>Le comportement du robot est décrit par un grafcet : attente du signal de départ, lecture des capteurs, puis selon la situation recul et pivot au bord de la piste, attaque si l’adversaire est devant, pivot vers lui s’il est sur le côté, ou recherche. Un second grafcet surveille la batterie en parallèle.</p></div></section><section class="bloc"><h2>Outils</h2><div class="bloc-corps"><div class="outils"><span>KiCad</span><span>C/C++ Arduino</span><span>Bus I2C</span><span>PWM et timers</span><span>Simulation Falstad</span><span>Grafcet</span></div></div></section><section class="bloc"><h2>Livrables</h2><div class="bloc-corps"><table class="docs"><tbody><tr><td><a href="../docs/RMS_DDC_EQ12.pdf" target="_blank" rel="noopener">Dossier de conception électronique</a></td><td>PDF</td></tr><tr><td><a href="../docs/RMS_DDC_info_EQ12.pdf" target="_blank" rel="noopener">Dossier de conception informatique</a></td><td>PDF</td></tr><tr><td><a href="../docs/RMS_DDC_meca_EQ12.pdf" target="_blank" rel="noopener">Dossier de conception mécanique</a></td><td>PDF</td></tr><tr><td><a href="../docs/RMS_DDF_EQ12.pdf" target="_blank" rel="noopener">Dossier de fabrication</a></td><td>PDF</td></tr><tr><td><a href="../docs/RMS_PFP_EQ12.pdf" target="_blank" rel="noopener">Processus de fabrication</a></td><td>PDF</td></tr><tr><td><a href="../docs/Schema_SAE_SUMO_EQ12_V2.pdf" target="_blank" rel="noopener">Schéma électrique complet</a></td><td>PDF</td></tr></tbody></table></div></section><section class="bloc"><h2>Figures</h2><div class="bloc-corps"><div class="figures"><figure><video src="../sumo-video.mp4" poster="../sumo-video-apercu.jpeg" muted playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video><figcaption><b>Fig. 1</b>Le robot en action sur le dohyo</figcaption></figure><figure><img src="../sumo-synoptique.png" alt="Synoptique électronique du robot" loading="lazy" decoding="async"><figcaption><b>Fig. 2</b>Synoptique électronique du robot</figcaption></figure><figure><img src="../sumo-routage.jpeg" alt="Routage de la carte principale sous KiCad" loading="lazy" decoding="async"><figcaption><b>Fig. 3</b>Routage de la carte principale sous KiCad</figcaption></figure><figure><img src="../sumo-pcb-dessus.jpeg" alt="Carte en 3D, face composants" loading="lazy" decoding="async"><figcaption><b>Fig. 4</b>Carte en 3D, face composants</figcaption></figure><figure><img src="../sumo-pcb-dessous.jpeg" alt="Carte en 3D, face dessous" loading="lazy" decoding="async"><figcaption><b>Fig. 5</b>Carte en 3D, face dessous</figcaption></figure><figure><img src="../sumo-chassis-3d.jpeg" alt="Modèle 3D du châssis" loading="lazy" decoding="async"><figcaption><b>Fig. 6</b>Modèle 3D du châssis</figcaption></figure><figure><img src="../sumo-chassis-face.jpeg" alt="Châssis vu de face" loading="lazy" decoding="async"><figcaption><b>Fig. 7</b>Châssis vu de face</figcaption></figure><figure><img src="../sumo-grafcet.png" alt="Grafcet de combat et de sécurité batterie" loading="lazy" decoding="async"><figcaption><b>Fig. 8</b>Grafcet de combat et de sécurité batterie</figcaption></figure></div></div></section>
+<nav class="suite" aria-label="Autres projets"><a href="index.html#projets"><small>Retour</small><strong>Nomenclature</strong></a><a href="pc-portable.html"><small>Projet suivant</small><strong>Réparation d’un PC portable</strong></a></nav>
+</div>
+</main>
+<footer class="pied" id="contact">
+<div class="pied-cartouche">
+<div><h2>Me contacter</h2><p>Je cherche un stage en électronique de 8 à 10 semaines à partir du 12 avril 2027, puis une alternance pour ma 3e année.</p></div>
+<div><dl><dt>E-mail</dt><dd><a href="mailto:paul.bernat@etu.u-bordeaux.fr">paul.bernat@etu.u-bordeaux.fr</a></dd></dl></div>
+<div><dl><dt>Téléphone</dt><dd><a href="tel:+33695310717">06 95 31 07 17</a></dd></dl></div>
+<div><dl><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/paulbernat" target="_blank" rel="noopener">in/paulbernat</a></dd></dl></div>
+</div>
+<div class="pied-bas"><span>Paul Bernat · BUT GEII parcours ESE · IUT de Bordeaux</span><span>Révision 2 · décembre 2026 · <a href="../index.html">voir la version 1</a></span></div>
+</footer>
+<div class="loupe" role="dialog" aria-modal="true" aria-label="Média agrandi"><button type="button">Fermer</button><div class="loupe-media"></div><p></p></div>
+<script src="site.js"></script>
+<script src="carte.js"></script>
+<script>
+(function(){
+  var fiche=document.getElementById('fiche'), vide=fiche.innerHTML, liste=document.getElementById('liste');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  fetch('sumo-pcb.json').then(function(r){return r.json();}).then(function(d){
+    var c=new Carte(document.getElementById('carte'),d,{trace:false,onSelect:function(s){
+      liste.querySelectorAll('tr').forEach(function(tr){tr.classList.toggle('actif',!!s&&tr.dataset.ref===s.ref);});
+      if(!s){fiche.innerHTML=vide;return;}
+      fiche.innerHTML='<div class="fc-tete"><span class="fc-ref">'+esc(s.ref)+'</span><span class="fc-val">'+esc(s.valeur)+'</span><span class="fc-zone">zone '+s.zone+'</span></div>'+
+        (s.role?'<p class="fc-role">'+esc(s.role)+'</p>':'')+(s.signaux.length?'<p class="fc-sig">Signaux : '+esc(s.signaux.slice(0,8).join(', '))+'</p>':'');
+    }});
+    var items=Carte.liste(d).sort(function(a,b){
+      var o='UQJ'; var ka=o.indexOf(a.ref[0]), kb=o.indexOf(b.ref[0]); ka=ka<0?9:ka; kb=kb<0?9:kb;
+      return ka-kb||a.ref.localeCompare(b.ref,'fr',{numeric:true});});
+    liste.innerHTML=items.map(function(x){return '<tr tabindex="0" data-ref="'+esc(x.ref)+'"><td>'+esc(x.ref)+'</td><td>'+esc(x.valeur)+'</td><td>'+esc(x.role)+'</td></tr>';}).join('');
+    liste.addEventListener('click',function(e){var tr=e.target.closest('tr'); if(tr) c.choisirRef(tr.dataset.ref);});
+    liste.addEventListener('keydown',function(e){if(e.key==='Enter'){var tr=e.target.closest('tr'); if(tr) c.choisirRef(tr.dataset.ref);}});
+    document.querySelectorAll('[data-vue]').forEach(function(b){b.addEventListener('click',function(){
+      document.querySelectorAll('[data-vue]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+      c.vue(b.dataset.vue);
+    });});
+  });
+})();
+</script>
+</body>
+</html>

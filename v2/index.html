@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paul Bernat · Électronique et systèmes embarqués</title>
+<meta name="description" content="Portfolio de Paul Bernat, étudiant en BUT GEII parcours ESE à l’IUT de Bordeaux : cartes électroniques, systèmes embarqués, projets et recherche de stage.">
+<meta property="og:title" content="Paul Bernat · Électronique et systèmes embarqués">
+<meta property="og:description" content="Portfolio de Paul Bernat, étudiant en BUT GEII parcours ESE à l’IUT de Bordeaux : cartes électroniques, systèmes embarqués, projets et recherche de stage.">
+<meta property="og:image" content="https://paulbernat55-commits.github.io/Portfolio/sumo-robots.jpeg">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=B612:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-int">
+<a class="barre-nom" href="index.html">Paul Bernat</a>
+<nav aria-label="Navigation principale"><a href="index.html#projets">Projets</a><a href="index.html#parcours">Parcours</a><a href="index.html#competences">Compétences</a><a href="index.html#contact">Contact</a><a href="../index.html">Version 1</a></nav>
+<a class="barre-cv" href="../cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+</div></header>
+<main id="contenu">
+
+<section class="plan" aria-label="Présentation">
+<div class="cadre">
+<div class="reperes" aria-hidden="true"><span class="col" style="left:8.33%">1</span><span class="col bas" style="left:8.33%">1</span><span class="col" style="left:25.00%">2</span><span class="col bas" style="left:25.00%">2</span><span class="col" style="left:41.67%">3</span><span class="col bas" style="left:41.67%">3</span><span class="col" style="left:58.33%">4</span><span class="col bas" style="left:58.33%">4</span><span class="col" style="left:75.00%">5</span><span class="col bas" style="left:75.00%">5</span><span class="col" style="left:91.67%">6</span><span class="col bas" style="left:91.67%">6</span><span class="lig" style="top:12.50%">A</span><span class="lig droite" style="top:12.50%">A</span><span class="lig" style="top:37.50%">B</span><span class="lig droite" style="top:37.50%">B</span><span class="lig" style="top:62.50%">C</span><span class="lig droite" style="top:62.50%">C</span><span class="lig" style="top:87.50%">D</span><span class="lig droite" style="top:87.50%">D</span></div>
+<div class="plan-grille">
+  <div class="plan-carte">
+    <div class="carte-zone" id="carte"></div>
+    <div class="carte-legende">
+      <p>La carte de notre robot mini-sumo, rendue depuis le fichier KiCad. Survolez ou touchez un composant.</p>
+      <div class="vues" role="group" aria-label="Vue de la carte">
+        <button type="button" data-vue="dessus" aria-pressed="true">Dessus</button>
+        <button type="button" data-vue="dessous" aria-pressed="false">Dessous</button>
+        <button type="button" data-vue="cuivre" aria-pressed="false">Cuivre</button>
+      </div>
+    </div>
+  </div>
+  <div class="plan-texte">
+    <h1>Paul Bernat</h1>
+    <p class="plan-accroche">Étudiant en 2e année de BUT GEII, parcours Électronique et systèmes embarqués. Je conçois des cartes, je les soude, je les programme et je les répare.</p>
+    <div class="fiche-composant" id="fiche" aria-live="polite"><p class="vide">Passez sur un composant de la carte pour voir son rôle dans le robot et les signaux qu’il porte.</p></div>
+    <div class="actions">
+      <a class="btn btn-plein" href="#projets">Voir les projets</a>
+      <a class="btn" href="../cv.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+    </div>
+    <dl class="cartouche">
+      <div class="large statut"><dt>Recherche</dt><dd>Stage en électronique, 8 à 10 semaines, dès le 12 avril 2027</dd></div>
+      <div><dt>Formation</dt><dd>BUT GEII · ESE</dd></div>
+      <div><dt>Établissement</dt><dd>IUT de Bordeaux</dd></div>
+      <div><dt>Site</dt><dd>Gradignan</dd></div>
+      <div><dt>Révision</dt><dd>2 · déc. 2026</dd></div>
+    </dl>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="feuille" id="projets" aria-labelledby="t-projets">
+<div class="feuille-tete"><span class="no">Feuille 2</span><div><h2 id="t-projets">Nomenclature des projets</h2><p>SAÉ, travaux pratiques du parcours ESE et projets personnels, du plus récent au plus ancien.</p></div></div>
+<div class="note">
+  <span class="note-no">Note 1</span>
+  <div><h3>Disponible pour un stage à partir du 12 avril 2027</h3><p>Pour mon semestre 4, je cherche un stage de 8 à 10 semaines en électronique : prototypage, test, industrialisation ou maintenance. Je cherche aussi une alternance d’un an pour ma 3e année, à partir de septembre 2027.</p></div>
+  <a class="btn" href="#contact">Me contacter</a>
+</div>
+<div class="filtres" role="group" aria-label="Filtrer les projets">
+  <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+  <button type="button" data-filtre="sae" aria-pressed="false">SAÉ</button>
+  <button type="button" data-filtre="tp" aria-pressed="false">TP ESE</button>
+  <button type="button" data-filtre="perso" aria-pressed="false">Personnels</button>
+</div>
+<table class="nomenclature">
+<thead><tr><th>Repère</th><th><span class="saut">Aperçu</span></th><th>Projet</th><th>Cadre</th><th>Année</th><th>Outils</th></tr></thead>
+<tbody>
+<tr class="ligne" data-cat="sae">
+<td class="n-rep">P4</td>
+<td class="n-vign"><img src="../sumo-robots.jpeg" alt="" loading="lazy" decoding="async"></td>
+<td class="n-titre"><a href="robot-sumo.html">Robot mini-sumo</a><p>Carte complète sur ATmega328P : cinq capteurs ToF, capteurs de sol, pont en H, routage KiCad.</p></td>
+<td class="n-cadre">SAÉ · semestre 3</td>
+<td class="n-date">2026</td>
+<td class="n-outils">KiCad, C/C++, I2C, PWM</td>
+</tr>
+<tr class="ligne" data-cat="tp">
+<td class="n-rep">T1</td>
+<td class="n-vign"><img src="../ese-bras-robot-apercu.jpeg" alt="" loading="lazy" decoding="async"></td>
+<td class="n-titre"><a href="../ese.html#bras-robot">Bras robotisé piloté par Raspberry Pi</a><span class="etat etat-3d">modèle 3D</span><p>Serveur C, sockets TCP et pigpio. Le bras se pilote en 3D dans le navigateur.</p></td>
+<td class="n-cadre">TP ESE</td>
+<td class="n-date">2026</td>
+<td class="n-outils">C, TCP, pigpio, PWM</td>
+</tr>
+<tr class="ligne" data-cat="tp">
+<td class="n-rep">T2</td>
+<td class="n-vign"><img src="../ese-audio-apercu.jpeg" alt="" loading="lazy" decoding="async"></td>
+<td class="n-titre"><a href="../ese.html#carte-audio">Carte audio STM32</a><span class="etat etat-3d">modèle 3D</span><p>Écho et filtres numériques sur STM32, simulés et écoutables en 3D.</p></td>
+<td class="n-cadre">TP ESE</td>
+<td class="n-date">2026</td>
+<td class="n-outils">STM32, filtres IIR, CAN/CNA</td>
+</tr>
+<tr class="ligne" data-cat="perso">
+<td class="n-rep">S3</td>
+<td class="n-vign"><img src="../laptop-carte-mere.jpeg" alt="" loading="lazy" decoding="async"></td>
+<td class="n-titre"><a href="pc-portable.html">Réparation d’un PC portable</a><span class="etat etat-encours">en cours</span><p>ASUS ROG acheté en panne : diagnostic du port eDP et remplacement par micro-soudure.</p></td>
+<td class="n-cadre">Projet personnel</td>
+<td class="n-date">2026</td>
+<td class="n-outils">Diagnostic, micro-soudure</td>
+</tr>
+<tr class="ligne" data-cat="sae">
+<td class="n-rep">P3</td>
+<td class="n-vign"><img src="../kart.png" alt="" loading="lazy" decoding="async"></td>
+<td class="n-titre"><a href="kart-helice.html">Kart à hélice</a><p>La télécommande infrarouge du kart, conçue, fabriquée et vérifiée de A à Z.</p></td>
+<td class="n-cadre">SAÉ · semestre 2</td>
+<td class="n-date">2026</td>
+<td class="n-outils">Proteus, C++, trame NEC</td>
+</tr>
+<tr class="ligne" data-cat="perso">
+<td class="n-rep">S1</td>
+<td class="n-vign"><img src="../scooter-controleur.jpeg" alt="" loading="lazy" decoding="async"></td>
+<td class="n-titre"><a href="scooter.html">Contrôleur de scooter électrique</a><p>Panne diagnostiquée à l’oscilloscope : convertisseur 48 V vers 12 V remplacé, le scooter roule.</p></td>
+<td class="n-cadre">Projet personnel</td>
+<td class="n-date">2026</td>
+<td class="n-outils">Multimètre, oscilloscope</td>
+</tr>
+<tr class="ligne" data-cat="sae">
+<td class="n-rep">P2</td>
+<td class="n-vign"><img src="../tdb.png" alt="" loading="lazy" decoding="async"></td>
+<td class="n-titre"><a href="thermometre-bain.html">Thermomètre de bain</a><p>Alerte eau trop froide ou trop chaude pour le bain des nouveau-nés, sur une carte analogique.</p></td>
+<td class="n-cadre">SAÉ · semestre 1</td>
+<td class="n-date">2025</td>
+<td class="n-outils">Proteus, AOP, étuve</td>
+</tr>
+<tr class="ligne" data-cat="perso">
+<td class="n-rep">S2</td>
+<td class="n-vign"><img src="../pc-termine.jpeg" alt="" loading="lazy" decoding="async"></td>
+<td class="n-titre"><a href="pc-fixe.html">Montage de mon PC fixe</a><p>Choix des composants, montage, watercooling et mise en service.</p></td>
+<td class="n-cadre">Projet personnel</td>
+<td class="n-date">2025</td>
+<td class="n-outils">Montage, watercooling</td>
+</tr>
+<tr class="ligne" data-cat="sae">
+<td class="n-rep">P1</td>
+<td class="n-vign"><img src="../rafale.png" alt="" loading="lazy" decoding="async"></td>
+<td class="n-titre"><a href="rafale-lumineux.html">Rafale lumineux</a><p>Carte son et lumière d’un planeur en forme de Rafale, ma toute première carte.</p></td>
+<td class="n-cadre">SAÉ · semestre 1</td>
+<td class="n-date">2025</td>
+<td class="n-outils">Proteus, soudure</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section class="feuille" id="parcours" aria-labelledby="t-parcours">
+<div class="feuille-tete"><span class="no">Feuille 3</span><div><h2 id="t-parcours">Historique des révisions</h2><p>Mon parcours, de la révision la plus récente à la plus ancienne.</p></div></div>
+<table class="revisions">
+<thead><tr><th>Rév.</th><th>Date</th><th>Description</th><th>Lieu</th></tr></thead>
+<tbody>
+<tr class="courante"><td class="r-rev">E</td><td class="r-date">2026 – 2027</td><td class="r-desc"><strong>BUT GEII, 2e année, parcours ESE</strong><p>Conception de cartes, microcontrôleurs et systèmes embarqués. SAÉ robot mini-sumo, TP sur Raspberry Pi et STM32.</p></td><td class="r-lieu">IUT de Bordeaux, Gradignan</td></tr>
+<tr><td class="r-rev">D</td><td class="r-date">2025 – 2026</td><td class="r-desc"><strong>BUT GEII, 1re année</strong><p>Électronique, automatisme, énergie et informatique industrielle. Trois SAÉ avec leurs dossiers de conception, de fabrication et de vérification. Compétences Concevoir et Vérifier validées.</p></td><td class="r-lieu">IUT de Bordeaux, Gradignan</td></tr>
+<tr><td class="r-rev">C</td><td class="r-date">Juillet 2025</td><td class="r-desc"><strong>Baccalauréat général, mention assez bien</strong><p>Spécialités mathématiques et NSI en terminale, physique-chimie en première.</p></td><td class="r-lieu">Lycée Jaufré Rudel, Blaye</td></tr>
+<tr><td class="r-rev">B</td><td class="r-date">Juillet 2022</td><td class="r-desc"><strong>Brevet des collèges, mention très bien</strong></td><td class="r-lieu">Collège Jacques Prévert</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="feuille" id="competences" aria-labelledby="t-comp">
+<div class="feuille-tete"><span class="no">Feuille 4</span><div><h2 id="t-comp">Caractéristiques techniques</h2><p>Ce que je sais faire aujourd’hui, et avec quels outils.</p></div></div>
+<div class="caracteristiques">
+  <div class="carac"><h3>Conception de cartes</h3><ul><li>KiCad <span>schéma et routage double face</span></li><li>Proteus ISIS et ARES</li><li>Simulation Falstad</li><li>Choix et justification de composants</li></ul></div>
+  <div class="carac"><h3>Programmation embarquée</h3><ul><li>C et C++ <span>Arduino, STM32</span></li><li>C sur Raspberry Pi <span>sockets TCP, pigpio</span></li><li>Bus I2C, PWM, timers</li><li>Python</li></ul></div>
+  <div class="carac"><h3>Mesure et fabrication</h3><ul><li>Oscilloscope, multimètre</li><li>Soudure traversante et CMS</li><li>Perçage et fabrication de PCB</li><li>Diagnostic de pannes</li></ul></div>
+  <div class="carac"><h3>Automatisme</h3><ul><li>TIA Portal V18</li><li>Grafcet, Ladder, GEMMA</li><li>Programmation de bras robot</li></ul></div>
+  <div class="carac"><h3>Énergie</h3><ul><li>Monophasé et triphasé</li><li>WinRelais</li><li>Habilitation électrique</li></ul></div>
+  <div class="carac"><h3>Projet et équipe</h3><ul><li>Dossiers DDC, DDF, DDV</li><li>Planning et respect des délais</li><li>Travail en équipe jusqu’à 8 personnes</li><li>Anglais technique <span>datasheets</span></li></ul></div>
+</div>
+</section>
+
+</main>
+<footer class="pied" id="contact">
+<div class="pied-cartouche">
+<div><h2>Me contacter</h2><p>Je cherche un stage en électronique de 8 à 10 semaines à partir du 12 avril 2027, puis une alternance pour ma 3e année.</p></div>
+<div><dl><dt>E-mail</dt><dd><a href="mailto:paul.bernat@etu.u-bordeaux.fr">paul.bernat@etu.u-bordeaux.fr</a></dd></dl></div>
+<div><dl><dt>Téléphone</dt><dd><a href="tel:+33695310717">06 95 31 07 17</a></dd></dl></div>
+<div><dl><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/paulbernat" target="_blank" rel="noopener">in/paulbernat</a></dd></dl></div>
+</div>
+<div class="pied-bas"><span>Paul Bernat · BUT GEII parcours ESE · IUT de Bordeaux</span><span>Révision 2 · décembre 2026 · <a href="../index.html">voir la version 1</a></span></div>
+</footer>
+<div class="loupe" role="dialog" aria-modal="true" aria-label="Média agrandi"><button type="button">Fermer</button><div class="loupe-media"></div><p></p></div>
+<script src="site.js"></script>
+<script src="carte.js"></script>
+<script>
+(function(){
+  var fiche=document.getElementById('fiche'), vide=fiche.innerHTML;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  fetch('sumo-pcb.json').then(function(r){return r.json();}).then(function(d){
+    var c=new Carte(document.getElementById('carte'),d,{onSelect:function(s){
+      if(!s){fiche.innerHTML=vide;return;}
+      fiche.innerHTML='<div class="fc-tete"><span class="fc-ref">'+esc(s.ref)+'</span><span class="fc-val">'+esc(s.valeur)+'</span><span class="fc-zone">zone '+s.zone+'</span></div>'+
+        (s.role?'<p class="fc-role">'+esc(s.role)+'</p>':'')+
+        (s.signaux.length?'<p class="fc-sig">Signaux : '+esc(s.signaux.slice(0,6).join(', '))+'</p>':'');
+    }});
+    document.querySelectorAll('[data-vue]').forEach(function(b){b.addEventListener('click',function(){
+      document.querySelectorAll('[data-vue]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+      c.vue(b.dataset.vue);
+    });});
+  });
+})();
+</script>
+</body>
+</html>
