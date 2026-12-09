@@ -243,14 +243,21 @@
 
     /* =========================================================
        1. BRAS ROBOTISÉ PILOTÉ PAR RASPBERRY PI
+          Bras à parallélogramme : 3 servos (base, bras, avant-bras)
+          + électroaimant au bout, commandé depuis l'appli RobotClientSB
        ========================================================= */
     var zoneBras = document.getElementById('scene-bras');
     if (zoneBras) (function () {
-        var s = creerScene(zoneBras, [6.4, 5.0, 7.4], [0.6, 1.5, 0.2], { max: 16 });
-        var ALU = 0xd5dae1, SERVO = 0x1677b8, GRIS = 0x5b6475, NOIR = 0x1a1f2b;
+        var VUES = {
+            ensemble: { pos: [6.2, 4.6, 6.8], cible: [0.4, 1.1, 0.2] },
+            cote: { pos: [8.4, 2.2, 0.4], cible: [0.4, 1.2, 0.2] },
+            dessus: { pos: [0.6, 10.5, 0.9], cible: [0.4, 0, 0.2] }
+        };
+        var s = creerScene(zoneBras, VUES.ensemble.pos, VUES.ensemble.cible, { max: 16 });
+        var GRIS_BRAS = 0x8e959f, GRIS_SOCLE = 0x6c737e, SERVO = 0x1aa3a8, NOIR = 0x1a1f2b, PLATINE = 0x2a2f38;
         var aInfo = [];
 
-        // Bureau en bois (veinage dessiné)
+        // Bureau en bois + zone de dépose dessinée
         var bois = texteTexture(function (c, l, h) {
             var g = c.createLinearGradient(0, 0, 0, h);
             g.addColorStop(0, '#d9a066'); g.addColorStop(1, '#c98c52');
@@ -272,180 +279,250 @@
         bureau.userData.cible = true;
         s.scene.add(bureau);
 
-        // ----- Servomoteur détaillé -----
+        var ZONE = new THREE.Vector3(-2.6, 0, 0.9);       // centre de la zone de dépose
+        var cadreZone = new THREE.LineSegments(
+            new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.2, 1.2)),
+            new THREE.LineDashedMaterial({ color: 0x0e1e3a, dashSize: 0.1, gapSize: 0.07 })
+        );
+        cadreZone.computeLineDistances();
+        cadreZone.rotation.x = -Math.PI / 2; cadreZone.position.set(ZONE.x, 0.004, ZONE.z);
+        s.scene.add(cadreZone);
+        var texteZone = texteTexture(function (c, l, h) { c.clearRect(0, 0, l, h); c.fillStyle = 'rgba(14,30,58,0.75)'; c.font = 'bold 64px sans-serif'; c.textAlign = 'center'; c.fillText('Zone de dépose', l / 2, h / 2 + 22); }, 640, 120);
+        texteZone.dessiner();
+        var etiqZone = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.28), new THREE.MeshBasicMaterial({ map: texteZone.tex, transparent: true, depthWrite: false }));
+        etiqZone.rotation.x = -Math.PI / 2; etiqZone.position.set(ZONE.x, 0.005, ZONE.z + 0.82);
+        s.scene.add(etiqZone);
+
+        // ----- Platine support + socle tournant -----
+        var platine = boite(3.6, 0.12, 2.0, PLATINE, { roughness: 0.55 }, 0.08);
+        platine.position.set(0.9, 0.06, -0.15);
+        s.scene.add(etiqueter(platine, 'Platine support', 'Plaque qui porte le bras et le boîtier du Raspberry Pi.'));
+
+        var groupeBras = new THREE.Group(); groupeBras.position.set(0, 0.12, 0); groupeBras.rotation.y = Math.PI; s.scene.add(groupeBras);   // face à la caméra
+        var socle = cylindre(0.95, 0.22, GRIS_SOCLE, { metalness: 0.55, roughness: 0.38 }, 64); socle.position.y = 0.11;
+        groupeBras.add(etiqueter(socle, 'Socle du bras', 'Base fixe. Le plateau du dessus tourne grâce au servo 1.'));
+
+        // Servomoteur Feetech détaillé
         var servos = {};
         function servo(cle, nom, role) {
             var g = new THREE.Group();
-            var matCorps = mat(SERVO, { roughness: 0.38 });
-            var corps = ombre(new THREE.Mesh(geoBoite(0.4, 0.78, 0.82, 0.05), matCorps)); g.add(corps);
-            var oreilles = ombre(new THREE.Mesh(geoBoite(0.4, 0.06, 1.12, 0.02), matCorps)); oreilles.position.y = 0.22; g.add(oreilles);
-            [-0.5, 0.5].forEach(function (z) { var vis = cylindre(0.035, 0.07, 0xcfd3da, METAL, 12); vis.position.set(0, 0.25, z); g.add(vis); });
-            var bande = boite(0.405, 0.22, 0.6, 0xf4f6f9, { roughness: 0.7 }, 0.01); bande.position.y = -0.08; g.add(bande);
-            var corne = new THREE.Group();
-            var disque = cylindre(0.16, 0.05, 0xf0f2f5, METAL, 32); disque.rotation.z = Math.PI / 2; corne.add(disque);
-            var croix = boite(0.04, 0.07, 0.5, 0xf0f2f5, METAL, 0.02); corne.add(croix);
-            var axe = cylindre(0.05, 0.08, 0x9aa1ab, METAL, 16); axe.rotation.z = Math.PI / 2; axe.position.x = 0.02; corne.add(axe);
-            corne.position.set(0.23, 0.18, 0); g.add(corne);
+            var matCorps = mat(SERVO, { roughness: 0.35 });
+            var corps = ombre(new THREE.Mesh(geoBoite(0.36, 0.62, 0.66, 0.04), matCorps)); g.add(corps);
+            var oreilles = ombre(new THREE.Mesh(geoBoite(0.36, 0.05, 0.9, 0.02), matCorps)); oreilles.position.y = 0.17; g.add(oreilles);
+            [-0.4, 0.4].forEach(function (z) { var vis = cylindre(0.03, 0.06, 0xcfd3da, METAL, 12); vis.position.set(0, 0.2, z); g.add(vis); });
+            var bande = boite(0.365, 0.2, 0.48, 0x1d2430, { roughness: 0.6 }, 0.01); bande.position.y = -0.06; g.add(bande);
+            var corne = cylindre(0.13, 0.05, 0xeef0f3, METAL, 28); corne.rotation.z = Math.PI / 2; corne.position.set(0.2, 0.14, 0); g.add(corne);
             g.userData.materiau = matCorps;
             servos[cle] = g;
             return etiqueter(g, nom, role);
         }
-        function etrier(longueur) {
+
+        // Plateau tournant (servo 1, GPIO 2)
+        var plateau = new THREE.Group(); plateau.position.y = 0.22; groupeBras.add(plateau);
+        var disque = cylindre(0.72, 0.07, GRIS_BRAS, { metalness: 0.6, roughness: 0.32 }, 64); disque.position.y = 0.035;
+        plateau.add(etiqueter(disque, 'Servo 1 : base (GPIO 2)', 'Fait tourner tout le bras de gauche à droite.'));
+        var sBase = servo('base', 'Servo 1 : base (GPIO 2)', 'Fait tourner tout le bras de gauche à droite.');
+        sBase.scale.setScalar(0.7); sBase.rotation.x = Math.PI / 2; sBase.position.set(0, -0.12, 0.45);
+        plateau.add(sBase);
+
+        // Deux servos côte à côte sur le plateau : bras (GPIO 27) et avant-bras (GPIO 4)
+        var H_EPAULE = 0.62;
+        var sBras = servo('bras', 'Servo 3 : bras (GPIO 27)', 'Lève ou abaisse le bras principal.');
+        sBras.position.set(0.36, 0.38, 0.1); plateau.add(sBras);
+        var sAvant = servo('avant', 'Servo 2 : avant-bras (GPIO 4)', 'Oriente l\'avant-bras à travers la biellette du parallélogramme.');
+        sAvant.rotation.y = Math.PI; sAvant.position.set(-0.36, 0.38, 0.1); plateau.add(sAvant);
+        [-0.22, 0.22].forEach(function (x) {        // flasques qui portent l'axe d'épaule
+            var f = boite(0.05, 0.72, 0.42, GRIS_BRAS, METAL, 0.04); f.position.set(x, 0.36, -0.05); plateau.add(f);
+        });
+        var axeEpaule = cylindre(0.05, 0.62, 0xd8dce2, METAL, 16); axeEpaule.rotation.z = Math.PI / 2; axeEpaule.position.set(0, H_EPAULE, -0.05); plateau.add(axeEpaule);
+
+        // Bras principal (deux plaques à lumière)
+        var L1 = 2.0, L2 = 2.1, MAG = 0.55;
+        var bras = new THREE.Group(); bras.position.set(0, H_EPAULE, -0.05); plateau.add(bras);
+        function plaque(longueur, epaisseur, largeur) {
             var g = new THREE.Group();
-            [-0.3, 0.3].forEach(function (x) {
-                var p = boite(0.05, longueur, 0.42, ALU, METAL, 0.015); p.position.set(x, longueur / 2, 0); g.add(p);
-                for (var k = 1; k < 4; k++) {
-                    var trou = cylindre(0.06, 0.06, 0x2a2f38, { roughness: 0.6 }, 16);
-                    trou.rotation.z = Math.PI / 2; trou.position.set(x, longueur * k / 4, 0); g.add(trou);
-                }
+            var p = boite(epaisseur, longueur + largeur, largeur, GRIS_BRAS, { metalness: 0.55, roughness: 0.35 }, largeur / 2.2);
+            p.position.y = longueur / 2; g.add(p);
+            var lumiere = boite(epaisseur + 0.01, longueur * 0.55, largeur * 0.28, 0x2a2f38, { roughness: 0.7 }, 0.02);
+            lumiere.position.y = longueur / 2; g.add(lumiere);
+            [0, longueur].forEach(function (y) {
+                var bague = cylindre(0.07, epaisseur + 0.04, 0xe8ebef, METAL, 20); bague.rotation.z = Math.PI / 2; bague.position.y = y; g.add(bague);
             });
-            var traverse = boite(0.65, 0.05, 0.42, ALU, METAL, 0.015); traverse.position.y = longueur; g.add(traverse);
             return g;
         }
+        [-0.15, 0.15].forEach(function (x) { var p = plaque(L1, 0.05, 0.3); p.position.x = x; bras.add(p); });
+        etiqueter(bras, 'Bras', 'Bras principal, entraîné par le servo 3.');
 
-        var groupeBras = new THREE.Group(); groupeBras.rotation.y = Math.PI; s.scene.add(groupeBras);   // le bras fait face à la caméra
-        var socle = cylindre(1.15, 0.28, GRIS, { metalness: 0.6, roughness: 0.35 }, 64); socle.position.y = 0.14;
-        groupeBras.add(etiqueter(socle, 'Socle du bras', 'Base fixe lestée sur laquelle tourne tout le bras.'));
-        var jonc = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.03, 8, 64), mat(0x3d4452, METAL));
-        jonc.rotation.x = Math.PI / 2; jonc.position.y = 0.28; groupeBras.add(jonc);
-        var boitier = boite(1.05, 0.5, 0.75, NOIR, { roughness: 0.55 }, 0.06); boitier.position.set(0.25, 0.53, 0.62);
-        groupeBras.add(etiqueter(boitier, 'Boîtier d\'alimentation', 'Alimente les servomoteurs et regroupe le câblage.'));
-        var ledBoitier = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), new THREE.MeshBasicMaterial({ color: 0x3ddc84, toneMapped: false }));
-        ledBoitier.position.set(0.4, 0.62, 0.24); groupeBras.add(ledBoitier);
-        var haloBoitier = halo(0x3ddc84, 0.22); haloBoitier.position.copy(ledBoitier.position); groupeBras.add(haloBoitier);
+        // Avant-bras (articulé au bout du bras, angle absolu imposé par la biellette)
+        var avant = new THREE.Group(); avant.position.y = L1; bras.add(avant);
+        var plaqueAvant = plaque(L2, 0.06, 0.26); plaqueAvant.rotation.x = -Math.PI / 2; avant.add(plaqueAvant);
+        var talon = boite(0.06, 0.2, 0.62, GRIS_BRAS, METAL, 0.08); talon.position.set(-0.3, 0, 0.18); avant.add(talon);
+        var axeCoude = cylindre(0.045, 0.66, 0xd8dce2, METAL, 16); axeCoude.rotation.z = Math.PI / 2; axeCoude.position.set(-0.15, 0, 0); avant.add(axeCoude);
+        etiqueter(avant, 'Avant-bras', 'Son angle est commandé par le servo 2 via la biellette : l\'électroaimant reste vertical.');
 
-        var base = new THREE.Group(); base.position.y = 0.28; groupeBras.add(base);
-        var plateau = cylindre(0.75, 0.08, ALU, METAL, 64); plateau.position.y = 0.04;
-        base.add(etiqueter(plateau, 'Servo 1 : base', 'Fait tourner tout le bras de gauche à droite.'));
-        var s1 = servo('base', 'Servo 1 : base', 'Fait tourner tout le bras de gauche à droite.');
-        s1.rotation.z = Math.PI / 2; s1.position.set(0.15, 0.32, 0.1); base.add(s1);
+        // Biellette du parallélogramme : manivelle à l'épaule + tige parallèle au bras
+        var C = 0.42;
+        var manivelle = boite(0.05, C, 0.14, 0xd0d4da, METAL, 0.05); plateau.add(manivelle);
+        var tige = boite(0.045, L1, 0.1, 0xb4bac3, METAL, 0.04); plateau.add(tige);
+        etiqueter(tige, 'Biellette', 'Transmet le mouvement du servo 2 à l\'avant-bras (parallélogramme).');
 
-        var epaule = new THREE.Group(); epaule.position.set(0, 0.85, 0); base.add(epaule);
-        epaule.add(servo('epaule', 'Servo 2 : épaule', 'Lève ou abaisse le bras entier.'));
-        epaule.add(etiqueter(etrier(1.9), 'Segment du bras', 'Équerres en aluminium reliant l\'épaule au coude.'));
+        // Électroaimant (GPIO 23), toujours vertical
+        var outil = new THREE.Group(); plateau.add(outil);
+        var support = boite(0.22, 0.12, 0.22, GRIS_BRAS, METAL, 0.04); support.position.y = -0.06; outil.add(support);
+        var aimantCorps = cylindre(0.17, MAG - 0.12, 0xc7ccd3, { metalness: 0.95, roughness: 0.22 }, 32); aimantCorps.position.y = -0.12 - (MAG - 0.12) / 2; outil.add(aimantCorps);
+        var faceAimant = cylindre(0.17, 0.03, 0x3a3f48, { metalness: 0.6, roughness: 0.4 }, 32); faceAimant.position.y = -MAG; outil.add(faceAimant);
+        var haloAimant = halo(0xff6a3d, 0.9); haloAimant.position.y = -MAG - 0.05; haloAimant.visible = false; outil.add(haloAimant);
+        var fil = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.015, 6, 20, Math.PI), mat(0x2152e0)); fil.position.set(0.12, -0.05, 0); fil.rotation.y = Math.PI / 2; outil.add(fil);
+        etiqueter(outil, 'Électroaimant (GPIO 23)', 'Quand il est alimenté, il attire les pièces métalliques. On le coupe pour les lâcher.');
 
-        var coude = new THREE.Group(); coude.position.y = 1.9; epaule.add(coude);
-        coude.add(servo('coude', 'Servo 3 : coude', 'Plie l\'avant-bras.'));
-        coude.add(etiqueter(etrier(1.5), 'Avant-bras', 'Deuxième segment, porte la pince.'));
-
-        var poignet = new THREE.Group(); poignet.position.y = 1.55; coude.add(poignet);
-        var s4 = servo('pince', 'Servo 4 : pince', 'Ouvre et ferme la pince.'); s4.scale.setScalar(0.8); poignet.add(s4);
-        var doigts = [];
-        [-1, 1].forEach(function (cote) {
-            var pivot = new THREE.Group(); pivot.position.set(0.12 * cote, 0.35, 0); poignet.add(pivot);
-            var doigt = boite(0.06, 0.55, 0.32, ALU, METAL, 0.015); doigt.position.y = 0.27; pivot.add(doigt);
-            var patin = boite(0.05, 0.18, 0.3, 0x2c3343, { roughness: 0.9 }, 0.01); patin.position.set(-0.05 * cote, 0.5, 0); pivot.add(patin);
-            var engrenage = cylindre(0.1, 0.05, 0xe6e9ee, METAL, 14); engrenage.rotation.z = Math.PI / 2; engrenage.position.set(0, 0.02, 0.14); pivot.add(engrenage);
-            doigts.push({ pivot: pivot, cote: cote });
+        // Pièces métalliques
+        var pieces = [];
+        [[1.4, 1.6], [0.2, 2.0], [-1.0, 1.9]].forEach(function (p) {
+            var d = cylindre(0.24, 0.1, 0xaeb4bd, { metalness: 0.92, roughness: 0.3 }, 36);
+            d.position.set(p[0], 0.05, p[1]);
+            d.userData.depart = d.position.clone();
+            s.scene.add(etiqueter(d, 'Pièce métallique', 'Saisie par l\'électroaimant puis déposée dans la zone.'));
+            pieces.push(d);
         });
 
-        // Fils des servos (marron / rouge / orange) qui descendent vers le boîtier
+        // ----- Boîtier avec le Raspberry Pi -----
+        var boitier = new THREE.Group(); boitier.position.set(1.85, 0.12, -0.25); s.scene.add(boitier);
+        var bac = boite(1.5, 0.42, 1.1, NOIR, { roughness: 0.5 }, 0.05); bac.position.y = 0.21; boitier.add(bac);
+        var piCarte = boite(1.25, 0.04, 0.82, 0x1f7a3f, { roughness: 0.6 }, 0.02); piCarte.position.y = 0.44; boitier.add(piCarte);
+        var picots = new THREE.InstancedMesh(new THREE.BoxGeometry(0.02, 0.12, 0.02), mat(0xd4b45a, METAL), 40), mp = new THREE.Matrix4();
+        for (var k = 0; k < 40; k++) { mp.setPosition(-0.5 + (k % 20) * 0.05, 0.5, -0.36 + Math.floor(k / 20) * 0.05); picots.setMatrixAt(k, mp); }
+        boitier.add(picots);
+        var soc = boite(0.26, 0.04, 0.26, 0xb7bcc5, METAL, 0.02); soc.position.set(-0.1, 0.48, 0.05); boitier.add(soc);
+        var usbs = boite(0.26, 0.22, 0.42, 0xc0c4cc, METAL, 0.02); usbs.position.set(0.6, 0.55, 0.1); boitier.add(usbs);
+        var ledPi = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), new THREE.MeshBasicMaterial({ color: 0x3ddc84, toneMapped: false }));
+        ledPi.position.set(-0.55, 0.48, 0.32); boitier.add(ledPi);
+        var haloPi = halo(0x3ddc84, 0.24); haloPi.position.copy(ledPi.position); haloPi.material.opacity = 0.2; boitier.add(haloPi);
+        etiqueter(boitier, 'Raspberry Pi', 'Fait tourner le serveur en C : il reçoit les ordres du téléphone sur le port TCP 17001, puis pilote les servos et l\'électroaimant avec pigpio.');
+
+        // Faisceau de fils servos → Raspberry Pi
         var materiauxFils = [0x6b3b1e, 0xc0392b, 0xe67e22].map(function (c) { return mat(c, { roughness: 0.6 }); });
         var fils = [];
         function majFils() {
             fils.forEach(function (f) { s.scene.remove(f); f.geometry.dispose(); });
             fils = [];
             groupeBras.updateMatrixWorld(true);
-            var a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
-            coude.localToWorld(a.set(-0.25, 0.1, -0.1));
-            epaule.localToWorld(b.set(-0.3, 0.9, -0.25));
-            boitier.localToWorld(c.set(0.2, 0.2, 0.3));
-            materiauxFils.forEach(function (m, i) {
-                var d = new THREE.Vector3(0, 0, i * 0.035);
-                var courbe = new THREE.CatmullRomCurve3([a.clone().add(d), b.clone().add(d), groupeBras.localToWorld(new THREE.Vector3(0.05, 0.9, 0.5)).add(d), c.clone().add(d)]);
-                var f = new THREE.Mesh(new THREE.TubeGeometry(courbe, 30, 0.016, 5), m);
-                f.castShadow = true;
-                s.scene.add(f); fils.push(f);
+            var depart = sBras.localToWorld(new THREE.Vector3(0, -0.2, 0.33));
+            var depart2 = sAvant.localToWorld(new THREE.Vector3(0, -0.2, 0.33));
+            var arrivee = boitier.localToWorld(new THREE.Vector3(-0.5, 0.5, -0.3));
+            [depart, depart2].forEach(function (a, j) {
+                materiauxFils.forEach(function (m, i) {
+                    var d = new THREE.Vector3(0, i * 0.03, j * 0.05);
+                    var courbe = new THREE.CatmullRomCurve3([a.clone().add(d), a.clone().add(new THREE.Vector3(0.2, 0.25, 0.25)).add(d), arrivee.clone().add(new THREE.Vector3(-0.3, 0.3, 0)).add(d), arrivee.clone().add(d)]);
+                    var f = new THREE.Mesh(new THREE.TubeGeometry(courbe, 24, 0.014, 5), m);
+                    s.scene.add(f); fils.push(f);
+                });
             });
         }
 
-        // Objet de test et cible de clic
-        var cube = boite(0.34, 0.34, 0.34, 0xe0533d, { roughness: 0.5 }, 0.04);
-        s.scene.add(etiqueter(cube, 'Objet de test', 'La démo le saisit d\'un côté et le dépose de l\'autre.'));
-        var posCubeA = new THREE.Vector3(), posCubeB = new THREE.Vector3();
-        var anneau = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.22, 40), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0.9, toneMapped: false, side: THREE.DoubleSide }));
-        anneau.rotation.x = -Math.PI / 2; anneau.visible = false; s.scene.add(anneau);
-
-        // ----- Raspberry Pi détaillé -----
-        var pi = new THREE.Group(); pi.position.set(2.9, 0, -1.4); pi.rotation.y = -0.35; s.scene.add(pi);
-        var carteVerte = boite(1.7, 0.06, 1.12, 0x1f7a3f, { roughness: 0.6 }, 0.025); carteVerte.position.y = 0.14; pi.add(carteVerte);
-        [[-0.72, -0.48], [0.72, -0.48], [-0.72, 0.48], [0.72, 0.48]].forEach(function (p) {
-            var pied = cylindre(0.045, 0.12, 0xb0b5bd, METAL, 12); pied.position.set(p[0], 0.06, p[1]); pi.add(pied);
-        });
-        var soc = boite(0.34, 0.05, 0.34, 0xb7bcc5, METAL, 0.02); soc.position.set(-0.2, 0.2, 0.02); pi.add(soc);
-        var ram = boite(0.3, 0.04, 0.24, 0x14171c, null, 0.01); ram.position.set(0.18, 0.19, 0.02); pi.add(ram);
-        var picots = new THREE.InstancedMesh(new THREE.BoxGeometry(0.022, 0.16, 0.022), mat(0xd4b45a, METAL), 40), mp = new THREE.Matrix4();
-        for (var k = 0; k < 40; k++) { mp.setPosition(-0.62 + (k % 20) * 0.058, 0.26, -0.5 + Math.floor(k / 20) * 0.058); picots.setMatrixAt(k, mp); }
-        pi.add(picots);
-        var gpioBase = boite(1.18, 0.08, 0.12, 0x111111); gpioBase.position.set(-0.07, 0.21, -0.47); pi.add(gpioBase);
-        var usb = boite(0.34, 0.3, 0.28, 0xc0c4cc, METAL, 0.02); usb.position.set(0.72, 0.31, 0.25); pi.add(usb);
-        var usb2 = usb.clone(); usb2.position.z = -0.08; pi.add(usb2);
-        var eth = boite(0.32, 0.26, 0.3, 0xc0c4cc, METAL, 0.02); eth.position.set(0.72, 0.3, -0.38); pi.add(eth);
-        var hdmi = boite(0.14, 0.06, 0.16, 0xc0c4cc, METAL); hdmi.position.set(-0.3, 0.2, 0.55); pi.add(hdmi);
-        var hdmi2 = hdmi.clone(); hdmi2.position.x = 0.0; pi.add(hdmi2);
-        var ledPi = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), new THREE.MeshBasicMaterial({ color: 0x3ddc84, toneMapped: false }));
-        ledPi.position.set(-0.78, 0.2, 0.42); pi.add(ledPi);
-        var haloPi = halo(0x3ddc84, 0.24); haloPi.position.copy(ledPi.position); haloPi.material.opacity = 0.2; pi.add(haloPi);
-        etiqueter(pi, 'Raspberry Pi', 'Fait tourner le serveur en C : il attend la connexion du téléphone sur le port TCP 17001 puis commande les servos avec pigpio.');
-
-        var cheminCable = new THREE.CatmullRomCurve3([
-            new THREE.Vector3(2.72, 0.32, -1.78), new THREE.Vector3(2.0, 0.06, -1.7),
-            new THREE.Vector3(0.9, 0.05, -1.25), new THREE.Vector3(0.25, 0.45, -0.95)
-        ]);
-        var cable = ombre(new THREE.Mesh(new THREE.TubeGeometry(cheminCable, 50, 0.045, 10), mat(0x2b2f3a, { roughness: 0.75 })));
-        s.scene.add(etiqueter(cable, 'Câbles de commande', 'Transportent les signaux PWM du Raspberry Pi vers chaque servo.'));
-
-        // ----- Téléphone -----
-        var etat = { base: 0, epaule: 20, coude: 45, pince: 40 };
-        var plages = { base: [-90, 90], epaule: [-10, 85], coude: [0, 140], pince: [0, 100] };
-        var tel = new THREE.Group(); tel.position.set(3.3, 0.02, 1.6); tel.rotation.set(0, -0.6, 0); s.scene.add(tel);
+        // ----- Téléphone avec l'appli RobotClientSB -----
+        var etat = { base: 0, bras: 15, avant: 10, aimant: false };
+        var plages = { base: [-90, 90], bras: [-15, 75], avant: [-35, 65] };
+        var tel = new THREE.Group(); tel.position.set(3.4, 0.02, 1.9); tel.rotation.set(0, -0.55, 0); s.scene.add(tel);
         var coque = boite(0.95, 0.08, 1.9, 0x23262e, { roughness: 0.3, metalness: 0.5 }, 0.035); coque.position.y = 0.04; tel.add(coque);
         var ecranTel = texteTexture(function (c, l, h) {
-            c.fillStyle = '#f6f8fc'; c.fillRect(0, 0, l, h);
-            c.fillStyle = '#0e1e3a'; c.font = 'bold 26px sans-serif'; c.fillText('Bras robot', 24, 52);
-            c.font = '19px sans-serif'; c.fillStyle = '#5d6b82'; c.fillText('Connecté au Raspberry Pi', 24, 84);
-            var noms = ['Base', 'Épaule', 'Coude', 'Pince'], cles = ['base', 'epaule', 'coude', 'pince'];
-            cles.forEach(function (k, i) {
-                var y = 150 + i * 92;
-                c.fillStyle = '#0e1e3a'; c.font = 'bold 22px sans-serif'; c.fillText(noms[i], 24, y);
-                c.textAlign = 'right'; c.fillStyle = '#2152e0';
-                c.fillText(Math.round(etat[k]) + (k === 'pince' ? ' %' : '°'), l - 24, y);
+            c.fillStyle = '#10141c'; c.fillRect(0, 0, l, h);
+            c.fillStyle = '#2bb3a0'; c.fillRect(14, 22, l - 28, 52);
+            c.fillStyle = '#ffffff'; c.font = 'bold 24px sans-serif'; c.fillText('RobotClientSB', 28, 56);
+            function piste(y, titre, v, texte) {
+                c.fillStyle = '#cfd6e2'; c.font = '20px sans-serif'; c.textAlign = 'center'; c.fillText(titre, l / 2, y);
+                c.fillStyle = '#2a3140'; c.fillRect(30, y + 18, l - 60, 8);
+                c.fillStyle = '#ffffff'; c.beginPath(); c.arc(30 + (l - 60) * v, y + 22, 14, 0, 7); c.fill();
+                c.fillStyle = '#8b95a7'; c.font = '16px sans-serif'; c.fillText(texte, l / 2, y + 58);
                 c.textAlign = 'left';
-                var v = (etat[k] - plages[k][0]) / (plages[k][1] - plages[k][0]);
-                c.fillStyle = '#dbe5f8'; c.fillRect(24, y + 18, l - 48, 12);
-                c.fillStyle = '#2152e0'; c.fillRect(24, y + 18, (l - 48) * v, 12);
-                c.beginPath(); c.arc(24 + (l - 48) * v, y + 24, 14, 0, Math.PI * 2); c.fill();
-            });
+            }
+            piste(130, 'Rotating', (etat.base + 90) / 180, Math.round(etat.base) + '°');
+            piste(230, 'Up / Down', (etat.bras - plages.bras[0]) / (plages.bras[1] - plages.bras[0]), Math.round((etat.bras - plages.bras[0]) / (plages.bras[1] - plages.bras[0]) * 100) + ' %');
+            piste(330, 'Avant / Arrière', (etat.avant - plages.avant[0]) / (plages.avant[1] - plages.avant[0]), Math.round(etat.avant) + '°');
+            c.fillStyle = '#cfd6e2'; c.font = '20px sans-serif'; c.fillText('Électroaimant', 30, 440);
+            c.fillStyle = etat.aimant ? '#e5484d' : '#3a4150';
+            c.beginPath(); c.arc(l - 76, 434, 16, Math.PI / 2, Math.PI * 1.5); c.arc(l - 46, 434, 16, -Math.PI / 2, Math.PI / 2); c.fill();
+            c.fillStyle = '#ffffff'; c.beginPath(); c.arc(etat.aimant ? l - 46 : l - 76, 434, 12, 0, 7); c.fill();
         }, 256, 512);
         var ecran = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 1.72), new THREE.MeshBasicMaterial({ map: ecranTel.tex, toneMapped: false }));
         ecran.rotation.x = -Math.PI / 2; ecran.position.y = 0.085; tel.add(ecran);
-        etiqueter(tel, 'Téléphone', 'Interface à curseurs : chaque déplacement envoie un ordre au Raspberry Pi par le réseau.');
+        etiqueter(tel, 'Téléphone (appli RobotClientSB)', 'Les curseurs règlent la rotation, la hauteur et l\'électroaimant ; chaque changement part vers le Raspberry Pi.');
 
-        repere(s, tel, 'Téléphone', 0.35);
-        repere(s, pi, 'Raspberry Pi (serveur C)', 0.6);
-        repere(s, servos.base, 'Servo 1 · base', 0.75);
-        repere(s, servos.epaule, 'Servo 2 · épaule', 0.6);
-        repere(s, servos.coude, 'Servo 3 · coude', 0.6);
-        repere(s, servos.pince, 'Servo 4 · pince', 0.7);
+        repere(s, tel, 'Appli RobotClientSB', 0.35);
+        repere(s, boitier, 'Raspberry Pi', 0.75);
+        repere(s, sBase, 'Servo 1 · base · GPIO 2', -0.2);
+        repere(s, sBras, 'Servo 3 · bras · GPIO 27', 0.25);
+        repere(s, sAvant, 'Servo 2 · avant-bras · GPIO 4', 0.95);
+        repere(s, outil, 'Électroaimant · GPIO 23', 0.35);
+        repere(s, tige, 'Biellette', 0.2);
 
-        // Paquets de données : onde Wi-Fi puis câble
-        var cheminOnde = new THREE.QuadraticBezierCurve3(new THREE.Vector3(3.3, 0.2, 1.6), new THREE.Vector3(3.4, 1.9, 0.2), new THREE.Vector3(2.9, 0.35, -1.4));
-        var paquets = [], geoPaquet = new THREE.SphereGeometry(0.06, 14, 12), matPaquet = new THREE.MeshBasicMaterial({ color: SIGNAL, toneMapped: false });
+        // Paquets de données : téléphone → Raspberry Pi (Wi-Fi) → bras (câbles)
+        var cheminOnde = new THREE.QuadraticBezierCurve3(new THREE.Vector3(3.4, 0.2, 1.9), new THREE.Vector3(3.2, 1.9, 0.8), new THREE.Vector3(1.85, 0.65, -0.25));
+        var cheminCable = new THREE.CatmullRomCurve3([new THREE.Vector3(1.85, 0.65, -0.25), new THREE.Vector3(1.0, 0.75, 0.0), new THREE.Vector3(0.4, 0.8, 0.15)]);
+        var paquets = [], geoPaquet = new THREE.SphereGeometry(0.055, 14, 12), matPaquet = new THREE.MeshBasicMaterial({ color: SIGNAL, toneMapped: false });
         function envoyerPaquet() {
             if (paquets.length > 14) return;
-            var g = new THREE.Group();
-            g.add(new THREE.Mesh(geoPaquet, matPaquet));
-            g.add(halo(SIGNAL, 0.45));
-            s.scene.add(g);
-            paquets.push({ m: g, t: 0 });
+            var g = new THREE.Group(); g.add(new THREE.Mesh(geoPaquet, matPaquet)); g.add(halo(SIGNAL, 0.42));
+            s.scene.add(g); paquets.push({ m: g, t: 0 });
         }
         var dernierEnvoi = 0;
 
-        // ----- Commandes -----
+        /* ----- Cinématique du bras ----- */
+        var tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+        function appliquer() {
+            plateau.rotation.y = rad(etat.base);
+            var a = rad(etat.bras), b = rad(etat.avant);
+            bras.rotation.x = -a;                               // bras penché vers l'avant (−z local)
+            avant.rotation.x = a - b;                          // angle absolu de l'avant-bras : −b
+            // coude et bout de l'avant-bras dans le repère du plateau
+            var coudeY = H_EPAULE + L1 * Math.cos(a), coudeZ = -0.05 - L1 * Math.sin(a);
+            var boutY = coudeY - L2 * Math.sin(b), boutZ = coudeZ - L2 * Math.cos(b);
+            outil.position.set(0, boutY, boutZ);
+            // manivelle (servo 2) orientée à l'opposé de l'avant-bras
+            var mY = H_EPAULE + C * Math.sin(b), mZ = -0.05 + C * Math.cos(b);
+            manivelle.position.set(-0.3, (H_EPAULE + mY) / 2, (-0.05 + mZ) / 2);
+            manivelle.rotation.x = Math.atan2(mZ + 0.05, mY - H_EPAULE);
+            // tige parallèle au bras, de la manivelle au talon de l'avant-bras
+            tmpA.set(-0.3, mY, mZ);
+            tmpB.set(-0.3, coudeY + C * Math.sin(b), coudeZ + C * Math.cos(b));
+            tige.position.copy(tmpA).add(tmpB).multiplyScalar(0.5);
+            tige.rotation.x = -Math.atan2(tmpA.z - tmpB.z, tmpB.y - tmpA.y);
+            haloAimant.visible = etat.aimant;
+            faceAimant.material.emissive.setHex(etat.aimant ? 0xff4a1a : 0x000000);
+            faceAimant.material.emissiveIntensity = etat.aimant ? 0.6 : 0;
+        }
+        function positionAimant(cible) { groupeBras.updateMatrixWorld(true); return outil.localToWorld(cible.set(0, -MAG - 0.05, 0)); }
+
+        // Cinématique inverse : point du bureau → angles base, bras, avant-bras
+        function poseVers(pointMonde, hauteur) {
+            var p = groupeBras.worldToLocal(pointMonde.clone());
+            var x = p.x, z = p.z;
+            var r = Math.sqrt(x * x + z * z);
+            var beta = Math.atan2(-x, -z) * 180 / Math.PI;
+            if (beta < plages.base[0] || beta > plages.base[1]) return { erreur: 'derriere' };
+            var fwd = r - 0.05, up = (hauteur || 0.12) + MAG + 0.05 - 0.22 - H_EPAULE;
+            var d = Math.sqrt(fwd * fwd + up * up);
+            if (d > L1 + L2 - 0.02) return { erreur: 'loin' };
+            if (d < Math.abs(L1 - L2) + 0.3) return { erreur: 'pres' };
+            var phi = Math.atan2(up, fwd);
+            var alpha = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
+            var dir1 = phi + alpha;                                  // coude en haut
+            var a = Math.PI / 2 - dir1;
+            var v2f = fwd - L1 * Math.cos(dir1), v2u = up - L1 * Math.sin(dir1);
+            var b = -Math.atan2(v2u, v2f);
+            var pose = { base: beta, bras: a * 180 / Math.PI, avant: b * 180 / Math.PI };
+            if (pose.bras < plages.bras[0] || pose.bras > plages.bras[1]) return { erreur: r < 1.6 ? 'pres' : 'loin' };
+            if (pose.avant < plages.avant[0] || pose.avant > plages.avant[1]) return { erreur: r < 1.6 ? 'pres' : 'loin' };
+            return pose;
+        }
+
+        /* ----- Interface ----- */
         var dernierServo = 'base', eclat = {}, curseurs = {};
         var msg = document.getElementById('bras-message');
         function message(t) { if (msg) msg.textContent = t; }
-        ['base', 'epaule', 'coude', 'pince'].forEach(function (nom) {
+        var NOMS = { base: 'Servo 1 · base', bras: 'Servo 3 · bras', avant: 'Servo 2 · avant-bras' };
+        var GPIO = { base: 2, bras: 27, avant: 4 };
+        function largeur(nom) { return Math.round(1500 + etat[nom] * (1000 / 90)); }     // 500 à 2500 µs pour ±90°
+        ['base', 'bras', 'avant'].forEach(function (nom) {
             var c = document.getElementById('bras-' + nom), v = document.getElementById('bras-' + nom + '-valeur');
             if (!c) return;
             curseurs[nom] = { input: c, sortie: v };
@@ -456,9 +533,34 @@
                 if (t - dernierEnvoi > 90) { envoyerPaquet(); dernierEnvoi = t; }
             });
         });
+        var bAimant = document.getElementById('bras-aimant');
+        function majBoutonAimant() { if (bAimant) { bAimant.setAttribute('aria-pressed', etat.aimant ? 'true' : 'false'); bAimant.textContent = etat.aimant ? 'Électroaimant : alimenté' : 'Électroaimant : coupé'; } }
+        if (bAimant) bAimant.addEventListener('click', function () {
+            arreterMouvements(); basculerAimant(!etat.aimant); envoyerPaquet();
+        });
 
+        var piece = null;      // pièce actuellement tenue
+        function basculerAimant(on) {
+            etat.aimant = on;
+            if (on && !piece) {
+                var bout = positionAimant(new THREE.Vector3());
+                pieces.forEach(function (p) { if (!piece && p.position.distanceTo(bout) < 0.38) { piece = p; outil.attach(p); p.position.set(0, -MAG - 0.07, 0); p.rotation.set(0, 0, 0); } });
+                message(piece ? 'Électroaimant alimenté : la pièce est attrapée.' : 'Électroaimant alimenté, mais aucune pièce sous lui. Descendez le bras sur une pièce.');
+            } else if (!on && piece) {
+                s.scene.attach(piece);
+                var pos = piece.position.clone(); pos.y = 0.05;
+                piece.userData.chute = pos; piece.rotation.set(0, 0, 0);
+                message(Math.abs(pos.x - ZONE.x) < 0.6 && Math.abs(pos.z - ZONE.z) < 0.6 ? 'Pièce déposée dans la zone.' : 'Électroaimant coupé : la pièce est lâchée.');
+                piece = null;
+            }
+            majBoutonAimant(); majInterface();
+        }
+
+        var tableau = {
+            base: document.getElementById('sig-base'), bras: document.getElementById('sig-bras'),
+            avant: document.getElementById('sig-avant'), aimant: document.getElementById('sig-aimant')
+        };
         var scope = document.getElementById('bras-pwm'), scopeTxt = document.getElementById('bras-pwm-texte');
-        function largeurImpulsion(nom) { var p = plages[nom]; return 1000 + (etat[nom] - p[0]) / (p[1] - p[0]) * 1000; }
         function dessinerPWM() {
             if (!scope) return;
             var c = scope.getContext('2d'), l = scope.width, h = scope.height;
@@ -466,127 +568,100 @@
             c.strokeStyle = 'rgba(255,255,255,0.08)'; c.lineWidth = 1;
             for (var x = 0; x <= 10; x++) { c.beginPath(); c.moveTo(x * l / 10, 0); c.lineTo(x * l / 10, h); c.stroke(); }
             for (var y = 0; y <= 4; y++) { c.beginPath(); c.moveTo(0, y * h / 4); c.lineTo(l, y * h / 4); c.stroke(); }
-            var us = largeurImpulsion(dernierServo), periode = l / 2, haut = h * 0.25, bas = h * 0.8;
+            var us = largeur(dernierServo), periode = l / 2, haut = h * 0.25, bas = h * 0.8;
             c.strokeStyle = '#22c3e6'; c.lineWidth = 2.2; c.shadowColor = '#22c3e6'; c.shadowBlur = 6; c.beginPath(); c.moveTo(0, bas);
             for (var k = 0; k < 2; k++) { var x0 = k * periode + 6, x1 = x0 + periode * us / 20000; c.lineTo(x0, bas); c.lineTo(x0, haut); c.lineTo(x1, haut); c.lineTo(x1, bas); }
             c.lineTo(l, bas); c.stroke(); c.shadowBlur = 0;
             c.fillStyle = 'rgba(214,226,251,0.75)'; c.font = '13px sans-serif';
-            c.fillText((us / 1000).toFixed(2).replace('.', ',') + ' ms', 10, haut - 8);
+            c.fillText(us + ' µs', 10, haut - 8);
             c.fillText('période 20 ms', periode + 10, h - 6);
-            if (scopeTxt) {
-                var noms = { base: 'servo 1 (base)', epaule: 'servo 2 (épaule)', coude: 'servo 3 (coude)', pince: 'servo 4 (pince)' };
-                scopeTxt.textContent = 'Signal envoyé au ' + noms[dernierServo] + ' : impulsion de ' + (us / 1000).toFixed(2).replace('.', ',') + ' ms toutes les 20 ms';
-            }
+            if (scopeTxt) scopeTxt.textContent = 'Signal PWM sur le GPIO ' + GPIO[dernierServo] + ' (' + NOMS[dernierServo].toLowerCase() + ') : impulsion de ' + us + ' µs toutes les 20 ms';
         }
         function majInterface() {
             Object.keys(curseurs).forEach(function (nom) {
                 curseurs[nom].input.value = etat[nom];
-                if (curseurs[nom].sortie) curseurs[nom].sortie.textContent = Math.round(etat[nom]) + (nom === 'pince' ? ' %' : '°');
+                if (curseurs[nom].sortie) curseurs[nom].sortie.textContent = Math.round(etat[nom]) + '°';
             });
+            ['base', 'bras', 'avant'].forEach(function (n) { if (tableau[n]) tableau[n].textContent = largeur(n) + ' µs · GPIO ' + GPIO[n]; });
+            if (tableau.aimant) tableau.aimant.textContent = (etat.aimant ? 'Alimenté' : 'Coupé') + ' · GPIO 23';
             ecranTel.dessiner(); dessinerPWM();
         }
-        function appliquer() {
-            base.rotation.y = rad(etat.base);
-            epaule.rotation.x = -rad(etat.epaule);
-            coude.rotation.x = -rad(etat.coude);
-            doigts.forEach(function (d) { d.pivot.rotation.z = -d.cote * rad(2 + etat.pince * 0.28); });
-        }
 
-        // Mouvement doux vers une pose cible (démo et clic)
+        // Mouvements doux (démo, clic, position initiale)
         var mouvement = null, demo = null;
         var bDemo = document.getElementById('bras-demo');
-        function allerVers(pose, duree, fin) { mouvement = { depart: Object.assign({}, etat), cible: pose, t: 0, d: reduit ? 0.2 : duree, fin: fin }; }
-        function arreterMouvements() { mouvement = null; demo = null; if (bDemo) bDemo.textContent = 'Lancer la démo'; anneau.visible = false; }
+        function allerVers(pose, duree, fin) { mouvement = { depart: { base: etat.base, bras: etat.bras, avant: etat.avant }, cible: pose, t: 0, d: reduit ? 0.2 : duree, fin: fin }; }
+        function arreterMouvements() { mouvement = null; demo = null; if (bDemo) bDemo.textContent = 'Séquence automatique'; }
+        var anneau = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.22, 40), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0.9, toneMapped: false, side: THREE.DoubleSide }));
+        anneau.rotation.x = -Math.PI / 2; anneau.visible = false; s.scene.add(anneau);
 
-        // Cinématique inverse (longueurs du modèle) : clic sur le bureau
-        var L1 = 1.9, L2 = 1.55 + 0.62, HAUTEUR_EPAULE = 0.28 + 0.85;
-        function poseVers(pointMonde) {
-            var point = groupeBras.worldToLocal(pointMonde.clone());
-            var x = point.x, z = point.z;
-            var beta = Math.atan2(-x, -z) * 180 / Math.PI;
-            if (beta < -90 || beta > 90) return null;
-            var r = Math.sqrt(x * x + z * z), hh = point.y + 0.12 - HAUTEUR_EPAULE;
-            var d = Math.sqrt(r * r + hh * hh);
-            if (d > L1 + L2 - 0.02 || d < Math.abs(L1 - L2) + 0.05) return null;
-            var g = Math.acos((d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2));
-            var th = Math.atan2(r, hh) - Math.atan2(L2 * Math.sin(g), L1 + L2 * Math.cos(g));
-            var ep = th * 180 / Math.PI, co = g * 180 / Math.PI;
-            if (ep < plages.epaule[0] || ep > plages.epaule[1] || co < plages.coude[0] || co > plages.coude[1]) return null;
-            return { base: beta, epaule: ep, coude: co, pince: 100 };
-        }
-        surClic(s, [bureau], function (t) {
+        surClic(s, [bureau].concat(pieces), function (t) {
             if (!t.length) return;
-            var p = t[0].point;
+            var p = t[0].point.clone(); p.y = 0;
             arreterMouvements();
-            var pose = poseVers(p);
+            var pose = poseVers(p, 0.12);
             anneau.position.set(p.x, 0.012, p.z); anneau.visible = true;
-            if (!pose) {
+            if (pose.erreur) {
                 anneau.material.color.setHex(0xe0533d);
-                var loc = groupeBras.worldToLocal(p.clone()), dist = Math.sqrt(loc.x * loc.x + loc.z * loc.z);
-                message(loc.z > 0.2 && Math.abs(loc.x) < dist * 0.98 ? 'Le bras ne peut pas aller derrière lui : cliquez devant ou sur les côtés.' : dist < 1.3 ? 'Point trop près du socle : le coude ne peut pas se plier davantage.' : 'Point trop loin : il dépasse la longueur du bras.');
+                message({ derriere: 'Le bras ne peut pas aller derrière lui : cliquez devant ou sur les côtés.', pres: 'Point trop près du socle pour le bras.', loin: 'Point trop loin : il dépasse la longueur du bras.' }[pose.erreur]);
                 return;
             }
             anneau.material.color.setHex(SIGNAL);
-            message('Le bras va au point cliqué : base ' + Math.round(pose.base) + '°, épaule ' + Math.round(pose.epaule) + '°, coude ' + Math.round(pose.coude) + '°.');
+            message('Le bras descend au point cliqué. Activez l\'électroaimant pour attraper une pièce.');
             for (var i = 0; i < 4; i++) setTimeout(envoyerPaquet, i * 120);
-            allerVers(pose, 1.4, function () { setTimeout(function () { anneau.visible = false; }, 900); });
+            allerVers(pose, 1.3, function () { setTimeout(function () { anneau.visible = false; }, 900); });
         });
 
-        // Démo : saisir le cube à gauche, le déposer à droite
-        var sequence = [
-            { base: 0, epaule: 20, coude: 45, pince: 40 },
-            { base: -50, epaule: 20, coude: 45, pince: 100 },
-            { base: -50, epaule: 56, coude: 86, pince: 100 },
-            { base: -50, epaule: 56, coude: 86, pince: 0, prendre: true },
-            { base: -50, epaule: 15, coude: 40, pince: 0 },
-            { base: 55, epaule: 15, coude: 40, pince: 0 },
-            { base: 55, epaule: 56, coude: 86, pince: 0 },
-            { base: 55, epaule: 56, coude: 86, pince: 100, lacher: true },
-            { base: 55, epaule: 15, coude: 40, pince: 100 },
-            { base: 0, epaule: 20, coude: 45, pince: 40 }
-        ];
+        var REPOS = { base: 0, bras: 15, avant: 10 };
+        function etapes() {
+            // pour chaque pièce : au-dessus, descente, aimant ON, remontée, zone, descente, aimant OFF
+            var liste = [], zoneLibre = 0;
+            pieces.forEach(function (p) {
+                var dessus = poseVers(p.position, 0.6), bas = poseVers(p.position, 0.12);
+                var cible = ZONE.clone().add(new THREE.Vector3((zoneLibre % 2) * 0.4 - 0.2, 0, Math.floor(zoneLibre / 2) * 0.4 - 0.2));
+                zoneLibre++;
+                var zDessus = poseVers(cible, 0.6), zBas = poseVers(cible, 0.18);
+                if (dessus.erreur || bas.erreur || zDessus.erreur || zBas.erreur) return;
+                liste.push({ pose: dessus }, { pose: bas }, { aimant: true }, { pose: dessus }, { pose: zDessus }, { pose: zBas }, { aimant: false }, { pose: zDessus });
+            });
+            liste.push({ pose: REPOS });
+            return liste;
+        }
         function etapeDemo() {
             if (!demo) return;
             demo.i++;
-            if (demo.i >= sequence.length) { arreterMouvements(); message('Démo terminée. Cliquez sur le bureau pour envoyer le bras vers un point.'); return; }
-            var p = sequence[demo.i];
-            allerVers(p, 1.05, function () {
-                if (p.prendre) poignet.attach(cube);
-                if (p.lacher) { s.scene.attach(cube); cube.position.copy(posCubeB); cube.rotation.set(0, rad(55), 0); }
-                etapeDemo();
-            });
+            if (demo.i >= demo.liste.length) { arreterMouvements(); message('Séquence terminée : les pièces sont dans la zone de dépose.'); return; }
+            var e = demo.liste[demo.i];
+            if (e.aimant !== undefined) { basculerAimant(e.aimant); envoyerPaquet(); setTimeout(etapeDemo, reduit ? 50 : 350); return; }
+            allerVers(e.pose, 0.85, etapeDemo);
+        }
+        function remettrePieces() {
+            if (piece) { s.scene.attach(piece); piece = null; }
+            etat.aimant = false; majBoutonAimant();
+            pieces.forEach(function (p) { s.scene.attach(p); p.position.copy(p.userData.depart); p.rotation.set(0, 0, 0); p.userData.chute = null; });
         }
         if (bDemo) bDemo.addEventListener('click', function () {
             if (demo) { arreterMouvements(); return; }
-            arreterMouvements();
-            s.scene.attach(cube); cube.position.copy(posCubeA); cube.rotation.set(0, 0, 0);
-            demo = { i: 0 };
-            bDemo.textContent = 'Arrêter la démo';
-            message('Démo : le bras saisit le cube rouge et le dépose de l\'autre côté.');
-            allerVers(sequence[0], 0.6, etapeDemo);
+            arreterMouvements(); remettrePieces();
+            demo = { i: -1, liste: etapes() };
+            bDemo.textContent = 'Arrêter la séquence';
+            message('Séquence automatique : le bras attrape chaque pièce avec l\'électroaimant et la dépose dans la zone.');
+            etapeDemo();
         });
         var bReset = document.getElementById('bras-reset');
-        if (bReset) bReset.addEventListener('click', function () {
-            arreterMouvements();
-            s.scene.attach(cube); cube.position.copy(posCubeA); cube.rotation.set(0, 0, 0);
-            allerVers(sequence[0], 0.6);
-            message('');
+        if (bReset) bReset.addEventListener('click', function () { arreterMouvements(); remettrePieces(); allerVers(REPOS, 0.7); message(''); });
+        document.querySelectorAll('[data-vue-bras]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var v = VUES[b.getAttribute('data-vue-bras')];
+                document.querySelectorAll('[data-vue-bras]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+                s.allerCamera(new THREE.Vector3(v.pos[0], v.pos[1], v.pos[2]), new THREE.Vector3(v.cible[0], v.cible[1], v.cible[2]), 1.0);
+            });
         });
         basculerReperes(s, document.getElementById('bras-reperes'));
 
-        // Positions de saisie calculées depuis la pose du bras
-        (function () {
-            var sauve = Object.assign({}, etat);
-            [[-50, posCubeA], [55, posCubeB]].forEach(function (p) {
-                etat.base = p[0]; etat.epaule = 56; etat.coude = 86; appliquer();
-                groupeBras.updateMatrixWorld(true);
-                poignet.localToWorld(p[1].set(0, 0.62, 0)); p[1].y = 0.17;
-            });
-            etat = sauve; appliquer();
-            cube.position.copy(posCubeA);
-        })();
-        majInterface(); majFils();
-        aInfo.push(groupeBras, pi, tel, cable, cube, bureau);
+        appliquer(); majInterface(); majBoutonAimant(); majFils();
+        aInfo.push(groupeBras, boitier, tel, platine, bureau);
+        aInfo = aInfo.concat(pieces);
         infobulles(s, zoneBras, aInfo);
 
         var horloge = new THREE.Clock(), compteFils = 0;
@@ -594,37 +669,38 @@
             requestAnimationFrame(boucle);
             var dt = Math.min(horloge.getDelta(), 0.05);
             if (!s.estVisible()) return;
-            var bouge = false;
             if (mouvement) {
                 mouvement.t += dt / mouvement.d;
                 var e = lisse(Math.min(mouvement.t, 1));
-                ['base', 'epaule', 'coude', 'pince'].forEach(function (n) {
-                    var avant = etat[n];
+                ['base', 'bras', 'avant'].forEach(function (n) {
+                    var avantV = etat[n];
                     etat[n] = mouvement.depart[n] + (mouvement.cible[n] - mouvement.depart[n]) * e;
-                    if (Math.abs(etat[n] - avant) > 0.05) { eclat[n] = 1; dernierServo = n; }
+                    if (Math.abs(etat[n] - avantV) > 0.05) { eclat[n] = 1; dernierServo = n; }
                 });
-                if (Math.random() < 0.2) envoyerPaquet();
+                if (Math.random() < 0.18) envoyerPaquet();
                 majInterface();
-                bouge = true;
                 if (mouvement.t >= 1) { var fin = mouvement.fin; mouvement = null; if (fin) fin(); }
             }
             appliquer();
-            if (bouge || Object.keys(eclat).some(function (n) { return eclat[n] > 0; })) { if (++compteFils % 3 === 0) majFils(); }
+            if (++compteFils % 4 === 0) majFils();
             Object.keys(servos).forEach(function (n) {
                 var m = servos[n].userData.materiau;
                 eclat[n] = Math.max(0, (eclat[n] || 0) - dt * 1.8);
-                m.emissive.setHex(SIGNAL);
-                m.emissiveIntensity = eclat[n] * 0.55;
+                m.emissive.setHex(SIGNAL); m.emissiveIntensity = eclat[n] * 0.5;
+            });
+            pieces.forEach(function (p) {                       // chute des pièces lâchées
+                if (p.userData.chute) { p.position.lerp(p.userData.chute, Math.min(1, dt * 14)); if (p.position.distanceTo(p.userData.chute) < 0.005) p.userData.chute = null; }
             });
             var activite = 0;
             for (var i = paquets.length - 1; i >= 0; i--) {
-                var p = paquets[i];
-                p.t += dt * 1.6;
-                if (p.t < 1) p.m.position.copy(cheminOnde.getPoint(p.t));
-                else if (p.t < 2) { p.m.position.copy(cheminCable.getPoint(p.t - 1)); activite = 1; }
-                else { s.scene.remove(p.m); paquets.splice(i, 1); }
+                var pq = paquets[i];
+                pq.t += dt * 1.6;
+                if (pq.t < 1) pq.m.position.copy(cheminOnde.getPoint(pq.t));
+                else if (pq.t < 2) { pq.m.position.copy(cheminCable.getPoint(pq.t - 1)); activite = 1; }
+                else { s.scene.remove(pq.m); paquets.splice(i, 1); }
             }
             haloPi.material.opacity = activite ? 0.95 : 0.2;
+            if (etat.aimant) haloAimant.material.opacity = 0.6 + 0.3 * Math.sin(performance.now() / 120);
             if (anneau.visible) { var kk = 1 + 0.12 * Math.sin(performance.now() / 160); anneau.scale.set(kk, kk, kk); }
             s.rendre(dt);
         })();

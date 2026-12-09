@@ -227,3 +227,65 @@
     .outil { font-size: 0.74rem; padding: 5px 8px; }
     .repere-3d { font-size: 0.66rem; }
 }
+
+/* Bras : vues, électroaimant et tableau des signaux */
+.scene-vues {
+    position: absolute;
+    left: 50%; bottom: 12px;
+    transform: translateX(-50%);
+    display: flex; gap: 6px;
+    z-index: 6;
+}
+.commande-aimant {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-weight: 600; color: var(--encre); font-size: 0.95rem;
+}
+.interrupteur {
+    font-family: var(--police-texte);
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 8px 14px 8px 44px;
+    border-radius: 999px;
+    border: 1px solid var(--trait);
+    background: var(--papier);
+    color: var(--encre);
+    cursor: pointer;
+    position: relative;
+}
+.interrupteur::before {
+    content: '';
+    position: absolute; left: 8px; top: 50%;
+    width: 28px; height: 16px; margin-top: -8px;
+    border-radius: 999px; background: #c8d0dc;
+    transition: background 0.2s ease;
+}
+.interrupteur::after {
+    content: '';
+    position: absolute; left: 10px; top: 50%;
+    width: 12px; height: 12px; margin-top: -6px;
+    border-radius: 50%; background: #fff;
+    transition: transform 0.2s ease;
+}
+.interrupteur[aria-pressed="true"] { border-color: #e5484d; color: #b4232a; background: #fff5f5; }
+.interrupteur[aria-pressed="true"]::before { background: #e5484d; }
+.interrupteur[aria-pressed="true"]::after { transform: translateX(12px); }
+
+.signaux {
+    width: 100%;
+    margin-top: 14px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: #fff;
+    border: 1px solid var(--trait);
+    border-radius: var(--r-moyen);
+    overflow: hidden;
+}
+.signaux caption { text-align: left; font-weight: 600; color: var(--encre); padding: 0 0 8px; font-family: var(--police-titre); }
+.signaux th, .signaux td { padding: 8px 14px; border-top: 1px solid var(--trait); text-align: left; }
+.signaux tr:first-child th, .signaux tr:first-child td { border-top: 0; }
+.signaux th { font-weight: 500; color: var(--texte-doux); }
+.signaux td { font-variant-numeric: tabular-nums; color: var(--encre); font-weight: 600; text-align: right; }
+@media screen and (max-width: 560px) {
+    .scene-vues { bottom: 8px; }
+}

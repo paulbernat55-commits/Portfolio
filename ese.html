@@ -53,37 +53,53 @@
                         <div class="scene-outils">
                             <button type="button" class="outil" id="bras-reperes" aria-pressed="false">Noms des pièces</button>
                         </div>
-                    </div>
-                    <p class="scene-message" id="bras-message" aria-live="polite">Astuce : cliquez sur le bureau devant le bras, il va chercher le point.</p>
-                    <div class="commandes" aria-label="Commandes du bras">
-                        <label>Base <output id="bras-base-valeur">0°</output>
-                            <input type="range" id="bras-base" min="-90" max="90" step="1"></label>
-                        <label>Épaule <output id="bras-epaule-valeur">20°</output>
-                            <input type="range" id="bras-epaule" min="-10" max="85" step="1"></label>
-                        <label>Coude <output id="bras-coude-valeur">45°</output>
-                            <input type="range" id="bras-coude" min="0" max="140" step="1"></label>
-                        <label>Pince <output id="bras-pince-valeur">40 %</output>
-                            <input type="range" id="bras-pince" min="0" max="100" step="1"></label>
-                        <div class="commandes-boutons">
-                            <button type="button" class="bouton bouton-primaire" id="bras-demo">Lancer la démo</button>
-                            <button type="button" class="bouton bouton-secondaire" id="bras-reset">Réinitialiser</button>
+                        <div class="scene-vues" role="group" aria-label="Points de vue">
+                            <button type="button" class="outil" data-vue-bras="ensemble" aria-pressed="true">Ensemble</button>
+                            <button type="button" class="outil" data-vue-bras="cote" aria-pressed="false">Côté</button>
+                            <button type="button" class="outil" data-vue-bras="dessus" aria-pressed="false">Dessus</button>
                         </div>
                     </div>
+                    <p class="scene-message" id="bras-message" aria-live="polite">Astuce : cliquez sur une pièce ou sur le bureau devant le bras, il descend jusqu'au point.</p>
+                    <div class="commandes" aria-label="Commandes du bras">
+                        <label>Servo 1 · base <output id="bras-base-valeur">0°</output>
+                            <input type="range" id="bras-base" min="-90" max="90" step="1"></label>
+                        <label>Servo 3 · bras <output id="bras-bras-valeur">15°</output>
+                            <input type="range" id="bras-bras" min="-15" max="75" step="1"></label>
+                        <label>Servo 2 · avant-bras <output id="bras-avant-valeur">10°</output>
+                            <input type="range" id="bras-avant" min="-35" max="65" step="1"></label>
+                        <div class="commande-aimant">
+                            <span>Électroaimant</span>
+                            <button type="button" class="interrupteur" id="bras-aimant" aria-pressed="false">Électroaimant : coupé</button>
+                        </div>
+                        <div class="commandes-boutons">
+                            <button type="button" class="bouton bouton-primaire" id="bras-demo">Séquence automatique</button>
+                            <button type="button" class="bouton bouton-secondaire" id="bras-reset">Position initiale</button>
+                        </div>
+                    </div>
+                    <table class="signaux">
+                        <caption>Signaux envoyés par le Raspberry Pi</caption>
+                        <tbody>
+                            <tr><th scope="row">Servo 1 · base</th><td id="sig-base">1500 µs · GPIO 2</td></tr>
+                            <tr><th scope="row">Servo 3 · bras</th><td id="sig-bras">1667 µs · GPIO 27</td></tr>
+                            <tr><th scope="row">Servo 2 · avant-bras</th><td id="sig-avant">1611 µs · GPIO 4</td></tr>
+                            <tr><th scope="row">Électroaimant</th><td id="sig-aimant">Coupé · GPIO 23</td></tr>
+                        </tbody>
+                    </table>
                     <div class="oscillo">
                         <canvas id="bras-pwm" width="560" height="120" aria-hidden="true"></canvas>
-                        <p id="bras-pwm-texte" aria-live="polite">Signal envoyé au servo 1 (base)</p>
+                        <p id="bras-pwm-texte" aria-live="polite">Signal PWM sur le GPIO 2</p>
                     </div>
-                    <p class="scene-aide">Faites glisser pour tourner autour de la scène, molette pour zoomer, survolez un élément pour savoir à quoi il sert. Le servo qui bouge s'illumine, et chaque ordre part du téléphone vers le Raspberry Pi puis le bras. Le clic sur le bureau calcule les angles par cinématique inverse. Modèle simplifié.</p>
+                    <p class="scene-aide">Faites glisser pour tourner autour de la scène, molette pour zoomer, survolez un élément pour savoir à quoi il sert. Le servo qui bouge s'illumine, et chaque ordre part du téléphone vers le Raspberry Pi puis le bras. Modèle simplifié du bras du TP.</p>
                 </div>
 
                 <div class="tp-texte">
-                    <p>Le bras possède quatre servomoteurs : rotation de la base, épaule, coude et pince. Il est commandé par un Raspberry Pi, et on le pilote depuis un téléphone.</p>
+                    <p>Le bras est un bras à parallélogramme : trois servomoteurs (base, bras et avant-bras) et un électroaimant au bout, qui attrape les pièces métalliques. Grâce à la biellette, l'électroaimant reste toujours vertical. On le pilote depuis l'appli RobotClientSB sur téléphone.</p>
                     <ol class="chaine">
-                        <li><strong>Téléphone</strong><span>envoie les ordres de mouvement</span></li>
+                        <li><strong>Appli RobotClientSB</strong><span>rotation, montée / descente et électroaimant</span></li>
                         <li><strong>Réseau TCP</strong><span>connexion sur le port 17001</span></li>
                         <li><strong>Serveur en C</strong><span>sur le Raspberry Pi, attend la connexion et lit les commandes</span></li>
-                        <li><strong>Bibliothèque pigpio</strong><span>génère les signaux de commande</span></li>
-                        <li><strong>Servomoteurs</strong><span>le bras bouge</span></li>
+                        <li><strong>Bibliothèque pigpio</strong><span>signaux PWM sur les GPIO 2, 27 et 4, sortie du GPIO 23 pour l'électroaimant</span></li>
+                        <li><strong>Servomoteurs et électroaimant</strong><span>le bras bouge et saisit la pièce</span></li>
                     </ol>
                     <p>Le programme serveur (<code>server.c</code> et le module de trames des servos) est compilé avec <code>make</code> et lié à pigpio et aux threads POSIX.</p>
                     <div class="tags-container">
@@ -91,7 +107,9 @@
                         <span class="tag">Langage C</span>
                         <span class="tag">Sockets TCP</span>
                         <span class="tag">pigpio</span>
+                        <span class="tag">PWM</span>
                         <span class="tag">Servomoteurs</span>
+                        <span class="tag">Électroaimant</span>
                         <span class="tag">Linux</span>
                     </div>
                 </div>
