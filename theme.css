@@ -434,3 +434,275 @@ a.notification[href]:hover .notif-icone { background: var(--cobalt); border-colo
     .texte-profil h2 { font-size: 1.9em; }
     .photo-profil { width: 140px; height: 140px; }
 }
+
+/* =========================================================
+   BANDEAUX DE PAGE : le titre sort de la page et prolonge
+   la barre de navigation, comme la sérigraphie d'une carte.
+   ========================================================= */
+.banniere {
+    background: var(--encre);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-bottom: 1px solid rgba(34, 195, 230, 0.25);
+}
+/* grille de pastilles très discrète, comme un plan de masse */
+.banniere::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(34, 195, 230, 0.16) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(100deg, transparent 35%, #000 85%);
+    -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 85%);
+}
+/* une piste qui court sous le titre et finit sur une via */
+.banniere::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 26px;
+    width: min(46vw, 560px);
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--signal) 30%);
+    opacity: 0.5;
+}
+.banniere-int {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 56px 32px 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+}
+.banniere-image .banniere-int { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.banniere h1 {
+    color: #fff;
+    font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+    font-stretch: 116%;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+}
+.banniere-chemin {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--signal);
+}
+.banniere-retour {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+}
+.banniere-retour i { transition: transform 0.2s; }
+.banniere-retour:hover { color: #fff; }
+.banniere-retour:hover i { transform: translateX(-3px); }
+.banniere-intro {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.12rem;
+    line-height: 1.65;
+    max-width: 62ch;
+    margin: 0;
+}
+.banniere-intro strong { color: #fff; font-weight: 600; }
+.banniere-intro a { color: var(--signal); }
+
+.banniere-visuel { margin: 0; position: relative; }
+.banniere-visuel img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-moyen);
+    border: 1px solid rgba(34, 195, 230, 0.35);
+    box-shadow: 0 0 0 6px rgba(34, 195, 230, 0.06), 0 28px 50px -20px rgba(0, 0, 0, 0.7);
+    background: #fff;
+}
+
+/* Fiche du projet : les 4 blocs fonctionnels, comme un cartouche */
+.banniere-fiche {
+    margin: 26px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.banniere-fiche > div {
+    padding: 14px 18px 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.banniere-fiche > div:nth-child(even) { padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, 0.14); }
+.banniere-fiche dt { font-size: 0.85rem; color: var(--signal); font-weight: 600; margin-bottom: 2px; }
+.banniere-fiche dd { margin: 0; color: rgba(255, 255, 255, 0.88); font-size: 0.97rem; line-height: 1.45; }
+
+/* Profil : l'en-tête sombre devient le bandeau lui-même */
+.banniere-profil .en-tete-profil {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    border: 0;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+}
+.banniere-profil .texte-profil h1 { margin-bottom: 14px; }
+.banniere-profil .citation-profil { color: rgba(255, 255, 255, 0.8); max-width: 62ch; }
+
+/* le contenu qui suit un bandeau n'a plus besoin de grand titre d'intro */
+.banniere + main, .banniere + .conteneur, .banniere + .conteneur-detail { padding-top: 16px; }
+.banniere + main > .section-detail:first-child,
+.banniere + .conteneur-detail > .section-detail:first-child { margin-top: 40px; }
+
+/* =========================================================
+   PAGES DE DÉTAIL : mise en page éditoriale à deux colonnes
+   (titre à gauche, texte à droite) au lieu d'encadrés empilés
+   ========================================================= */
+@media screen and (min-width: 900px) {
+    .section-detail > .anime-section:has(> h2) {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        column-gap: 56px;
+        padding: 36px 0;
+        border-top: 1px solid var(--trait);
+        margin: 0;
+    }
+    .section-detail > .anime-section:has(> h2):first-child { border-top: 0; padding-top: 0; }
+    .section-detail > .anime-section:has(> h2) > h2 {
+        grid-column: 1;
+        grid-row: 1 / span 20;
+        align-self: start;
+        position: sticky;
+        top: 96px;
+        border-bottom: 0;
+        padding: 0;
+        margin: 0;
+        font-size: 1.3rem;
+        line-height: 1.25;
+        display: block;
+    }
+    .section-detail > .anime-section:has(> h2) > h2::after { display: none; }
+    .section-detail > .anime-section:has(> h2) > :not(h2) { grid-column: 2; }
+}
+/* le texte n'est plus enfermé dans une boîte : il se lit comme un article */
+.section-detail .bloc-texte {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+}
+.section-detail .bloc-texte p { font-size: 1.04rem; line-height: 1.75; }
+.section-detail .bloc-texte p:first-child { margin-top: 0; }
+
+/* galeries : formats homogènes */
+.section-detail .galerie-media img,
+.section-detail .galerie-media video { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; height: auto; }
+
+/* =========================================================
+   ACCUEIL : portrait et projets à la une
+   ========================================================= */
+.hero-portrait { margin: 0; position: relative; }
+.hero-portrait .hero-image {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+    margin-left: auto;
+}
+.hero-portrait figcaption {
+    margin-top: 12px;
+    text-align: right;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.section-une { margin-top: 64px; }
+.une-entete {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.une-entete .titre-actu { margin-bottom: 0; }
+.lien-fleche { font-weight: 600; text-decoration: none; }
+.lien-fleche:hover { text-decoration: underline; }
+
+.grille-une {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+}
+.carte-une {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--trait);
+    border-radius: var(--r-grand);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.carte-une:hover { border-color: var(--bleu-200); box-shadow: var(--ombre-forte); }
+.carte-une:hover h3 { color: var(--cobalt); }
+.carte-une img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    background: var(--ciel);
+}
+.carte-une-texte { padding: 18px 20px 22px; }
+.carte-une-cat { display: block; font-size: 0.85rem; color: var(--texte-doux); font-weight: 500; margin-bottom: 4px; }
+.carte-une h3 { margin: 0 0 6px; font-size: 1.15rem; font-stretch: 106%; transition: color 0.2s; }
+.carte-une p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--texte-doux); }
+
+.carte-une-grande { grid-row: 1 / span 2; background: var(--encre); border-color: var(--encre); }
+.carte-une-grande img { aspect-ratio: auto; flex: 1 1 auto; min-height: 260px; }
+.carte-une-grande .carte-une-texte { padding: 22px 26px 26px; }
+.carte-une-grande h3 { color: #fff; font-size: 1.6rem; font-stretch: 112%; }
+.carte-une-grande:hover h3 { color: var(--signal); }
+.carte-une-grande .carte-une-cat { color: var(--signal); }
+.carte-une-grande p { color: rgba(255, 255, 255, 0.78); font-size: 1rem; }
+
+@media screen and (max-width: 980px) {
+    .banniere-image .banniere-int { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .banniere-visuel { max-width: 560px; }
+    .grille-une { grid-template-columns: 1fr 1fr; }
+    .carte-une-grande { grid-row: auto; grid-column: 1 / -1; }
+    .carte-une-grande img { aspect-ratio: 16 / 9; min-height: 0; }
+}
+@media screen and (max-width: 768px) {
+    .banniere-int { padding: 36px 18px 48px; }
+    .banniere-profil .en-tete-profil { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .hero-portrait .hero-image { max-width: 260px; margin: 0; }
+    .hero-portrait figcaption { text-align: left; }
+}
+@media screen and (max-width: 560px) {
+    .banniere-fiche { grid-template-columns: 1fr; }
+    .banniere-fiche > div:nth-child(even) { padding-left: 0; border-left: 0; }
+    .grille-une { grid-template-columns: 1fr; }
+}
+
+/* ajustements après relecture */
+@media screen and (min-width: 900px) {
+    .section-detail > .anime-section:has(> h2) .tags-container,
+    .section-detail > .anime-section:has(> h2) .documents-grid { justify-content: flex-start; margin-bottom: 0; }
+}
+.banniere + main, .banniere + .conteneur, .banniere + .conteneur-detail { padding-top: 40px; }
+.section-detail > .galerie-media { margin-top: 40px; }
