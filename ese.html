@@ -48,14 +48,20 @@
 
             <div class="tp-grille">
                 <div class="tp-scene">
-                    <div class="scene-3d" id="scene-bras" role="img" aria-label="Modèle 3D du bras robotisé, orientable à la souris"></div>
+                    <div class="scene-cadre">
+                        <div class="scene-3d" id="scene-bras" role="img" aria-label="Modèle 3D du bras robotisé, orientable à la souris"></div>
+                        <div class="scene-outils">
+                            <button type="button" class="outil" id="bras-reperes" aria-pressed="false">Noms des pièces</button>
+                        </div>
+                    </div>
+                    <p class="scene-message" id="bras-message" aria-live="polite">Astuce : cliquez sur le bureau devant le bras, il va chercher le point.</p>
                     <div class="commandes" aria-label="Commandes du bras">
                         <label>Base <output id="bras-base-valeur">0°</output>
                             <input type="range" id="bras-base" min="-90" max="90" step="1"></label>
                         <label>Épaule <output id="bras-epaule-valeur">20°</output>
-                            <input type="range" id="bras-epaule" min="-10" max="70" step="1"></label>
+                            <input type="range" id="bras-epaule" min="-10" max="85" step="1"></label>
                         <label>Coude <output id="bras-coude-valeur">45°</output>
-                            <input type="range" id="bras-coude" min="0" max="110" step="1"></label>
+                            <input type="range" id="bras-coude" min="0" max="140" step="1"></label>
                         <label>Pince <output id="bras-pince-valeur">40 %</output>
                             <input type="range" id="bras-pince" min="0" max="100" step="1"></label>
                         <div class="commandes-boutons">
@@ -67,7 +73,7 @@
                         <canvas id="bras-pwm" width="560" height="120" aria-hidden="true"></canvas>
                         <p id="bras-pwm-texte" aria-live="polite">Signal envoyé au servo 1 (base)</p>
                     </div>
-                    <p class="scene-aide">Faites glisser pour tourner autour de la scène, molette pour zoomer, survolez un élément pour savoir à quoi il sert. Chaque mouvement de curseur envoie un paquet du téléphone au Raspberry Pi puis au bras. Modèle simplifié.</p>
+                    <p class="scene-aide">Faites glisser pour tourner autour de la scène, molette pour zoomer, survolez un élément pour savoir à quoi il sert. Le servo qui bouge s'illumine, et chaque ordre part du téléphone vers le Raspberry Pi puis le bras. Le clic sur le bureau calcule les angles par cinématique inverse. Modèle simplifié.</p>
                 </div>
 
                 <div class="tp-texte">
@@ -112,7 +118,13 @@
 
             <div class="tp-grille">
                 <div class="tp-scene">
-                    <div class="scene-3d" id="scene-carte" role="img" aria-label="Modèle 3D de la carte audio STM32"></div>
+                    <div class="scene-cadre">
+                        <div class="scene-3d" id="scene-carte" role="img" aria-label="Modèle 3D de la carte audio STM32"></div>
+                        <div class="scene-outils">
+                            <button type="button" class="outil" id="carte-reperes" aria-pressed="false">Noms des composants</button>
+                            <button type="button" class="outil" id="carte-eclatee" aria-pressed="false">Vue éclatée</button>
+                        </div>
+                    </div>
                     <div class="commandes commandes-carte" aria-label="Commandes de la carte">
                         <div class="carte-haut">
                             <p class="carte-etat" id="carte-etat" aria-live="polite">Notes : signal carré · Prise jack</p>
@@ -184,6 +196,9 @@
     <script src="lightbox.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/renderers/CSS2DRenderer.js" defer></script>
     <script src="ese.js" defer></script>
 </body>
 </html>

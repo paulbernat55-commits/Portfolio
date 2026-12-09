@@ -179,3 +179,51 @@
     .pots { grid-template-columns: 1fr; }
     .filtre-sortie .bouton { margin-left: 0; }
 }
+
+/* Cadre des scènes : barre d'outils et étiquettes */
+.scene-cadre { position: relative; }
+.scene-outils {
+    position: absolute;
+    top: 12px; right: 12px;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+    z-index: 6;
+}
+.outil {
+    font-family: var(--police-texte);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--encre);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--trait);
+    border-radius: var(--r-petit);
+    padding: 6px 11px;
+    cursor: pointer;
+}
+.outil:hover { border-color: var(--bleu-200); background: #fff; }
+.outil[aria-pressed="true"] { background: var(--encre); color: #fff; border-color: var(--encre); }
+.calque-etiquettes { position: absolute; inset: 0; pointer-events: none; }
+.repere-3d {
+    font-family: var(--police-texte);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(14, 30, 58, 0.88);
+    border: 1px solid rgba(34, 195, 230, 0.55);
+    padding: 3px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+    transform: translateY(-50%);
+}
+.scene-message {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--encre);
+    min-height: 1.5em;
+}
+@media screen and (max-width: 560px) {
+    .outil { font-size: 0.74rem; padding: 5px 8px; }
+    .repere-3d { font-size: 0.66rem; }
+}
